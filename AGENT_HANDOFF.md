@@ -238,3 +238,11 @@ function padFields() {
 | `css/identity.css` | 删掉 `.ticker` 与跑马灯实现，注释指向 `seam.css` |
 | `js/i18n.js` | 新增 `chapter.exhibition / work / about / contact` |
 | `tools/check_portfolio.mjs` | 减少动态断言改为接缝感知 |
+
+### 发布（2026-10-31 18:10）
+
+- 提交 `bad2628`「Rebuild the site as a spatial gallery, joined by seams」，44 文件、+5210/−1025，推送 `fe18579..bad2628` 到 `origin/main`。
+- 新增 `.vercelignore`：内部笔记（`AGENT_HANDOFF.md` / `DESIGN.md` / `IDEA.md` / `RECONSTRUCTION.md` / `TRANSITIONS-REVIEW.md` / `README.md`）、开发工具（`tools/`、`preview.bat`、`sync.bat`）与本地缓存目录不进线上。**仍留在仓库**，只是不被 Vercel 发布；`admin.html` 与 `data/works.json` 是运行时依赖，不要加进这个名单。
+- 线上核对：`/AGENT_HANDOFF.md`、`/tools/preview-server.mjs` 均 404；首页引用的 25 个静态资源全部 200；`admin.html`、`data/works.json` 200。
+- 线上实测（`node tools/audit_shots.mjs https://resume-coral-iota.vercel.app http://127.0.0.1:9333`）：8 件展品、23 张卡片、桌面与手机 `overflowX: 0`、无控制台报错、滚回顶部能还原（`desk restored {"y":0,...}`、`phone restored`）。
+- 注意：`Page.navigate` 到 `#work` 这种哈希地址不会滚到目标（入口场景拦了），要截深处画面得用 `audit_shots.mjs` 按滚动位置取，别用 URL hash。
