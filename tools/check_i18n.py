@@ -17,7 +17,7 @@ JS = os.path.join(ROOT, "js", "i18n.js")
 WORKS = os.path.join(ROOT, "data", "works.json")
 
 # Rendered by js/works.js, not present in index.html.
-RUNTIME_LABELS = {"All"}
+RUNTIME_LABELS = {"All", "Selected"}
 
 # Elements whose text never reaches the user as copy.
 SKIP_TAGS = ("script", "style", "head", "title", "meta", "link")

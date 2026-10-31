@@ -12,7 +12,7 @@ import { createRequire } from "node:module";
 const require = createRequire("C:/Users/chenj/.workbuddy/binaries/node/workspace/package.json");
 const { JSDOM, VirtualConsole } = require("jsdom");
 
-const ROOT = path.resolve(new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+const ROOT = path.resolve(decodeURIComponent(new URL("..", import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, "$1"));
 const vc = new VirtualConsole();
 vc.on("jsdomError", () => {});
 
@@ -36,15 +36,16 @@ await new Promise((r) => setTimeout(r, 1500));
 const doc = window.document;
 
 const probe = () => ({
-  link1: doc.querySelector(".nav__link").textContent,
-  heroCta: doc.querySelector(".hero__actions .btn").textContent.replace(/\s+/g, " ").trim(),
-  about: doc.querySelector(".about__big").textContent.replace(/\s+/g, " ").trim().slice(0, 30),
-  contact: doc.querySelector(".contact__big").textContent,
-  role: doc.querySelector(".timeline__role").textContent,
+  opening: doc.querySelector('.entrance__statement').textContent,
+  link1: doc.querySelector("#navLinks a").textContent,
+  heroCta: doc.querySelector("#galleryOpen").textContent.replace(/\s+/g, " ").trim(),
+  about: doc.querySelector(".about__lead").textContent.replace(/\s+/g, " ").trim().slice(0, 30),
+  contact: doc.querySelector("#contactTitle").textContent,
+  role: doc.querySelector(".experience h4").textContent,
   card: doc.querySelector(".card__title").textContent,
   cat: doc.querySelector(".card__cat").textContent,
   filter: doc.querySelector(".filter").textContent,
-  footer: doc.querySelector('[data-i18n="footer.rights"]').textContent,
+  footer: doc.querySelector('[data-i18n="digital.footer"]').textContent,
   title: doc.title,
   lang: doc.documentElement.lang,
   active: doc.querySelector(".lang-switch__opt.is-active").dataset.lang,
@@ -59,19 +60,21 @@ await new Promise((r) => setTimeout(r, 200));
 const back = probe();
 
 const expect = {
+  ZH_OPENING: zh.opening.includes('數碼媒體'),
+  RESTORE_OPENING: back.opening === en.opening,
   EN_ACTIVE: en.active === "en",
   EN_LANG: en.lang === "en",
   ZH_ACTIVE: zh.active === "zh",
   ZH_LANG: zh.lang === "zh-Hant",
-  ZH_NAV: zh.link1 === "關於",
-  ZH_HERO: zh.heroCta === "查看作品集",
-  ZH_ABOUT: zh.about.includes("陳俊丞"),
-  ZH_CONTACT: zh.contact.includes("項目"),
-  ZH_ROLE: zh.role === "直播後台助理",
-  ZH_CARD: zh.card === "巷弄裡的生活節奏",
-  ZH_CAT: zh.cat === "攝影",
-  ZH_FILTER: zh.filter === "全部",
-  ZH_FOOTER: zh.footer.includes("版權所有"),
+  ZH_NAV: zh.link1 === "作品",
+  ZH_HERO: zh.heroCta.includes("查看作品"),
+  ZH_ABOUT: zh.about.includes("數碼媒體"),
+  ZH_CONTACT: zh.contact.includes("聊聊"),
+  ZH_ROLE: zh.role === "直播製作 / HKDI",
+  ZH_CARD: zh.card === "剪輯作品集錦",
+  ZH_CAT: zh.cat === "影片剪輯",
+  ZH_FILTER: zh.filter === "精選",
+  ZH_FOOTER: zh.footer.includes("數碼媒體"),
   ZH_TITLE: zh.title.includes("陳俊丞"),
   RESTORE_NAV: back.link1 === en.link1,
   RESTORE_ABOUT: back.about === en.about,

@@ -729,17 +729,27 @@
      Trim the list here if any of them should keep the plain arrow.
      ========================================================= */
   TargetCursor.SITE_TARGETS = [
-    ".btn",
-    ".nav__link",
+    ".nav__brand",
+    ".nav__links a",
     ".nav__toggle",
+    ".lang-switch__opt",
+    ".entrance__foot a",
+    ".exhibition__caption > a",
+    ".exhibition__buttons button",
+    ".exhibition__index",
     ".filter",
     ".card",
-    ".contact__row",
-    ".edu__card",
-    ".tag"
+    ".exhibit",
+    ".text-link",
+    ".contact__email",
+    ".work-viewer a",
+    ".work-viewer button"
   ].join(", ");
 
   function boot() {
+    // A reticle is a precision affordance; a finger has neither hover nor a
+    // pointer to place. Skip the whole ticker on touch-only devices.
+    if (global.matchMedia && !global.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
     TargetCursor.autoInit({
       targetSelector: TargetCursor.SITE_TARGETS,
       spinDuration: 2,
@@ -747,8 +757,9 @@
       hoverDuration: 0.2,
       parallaxOn: true,
       parallaxAmount: 0,      // brackets weld to the corners, nothing drifts
-      // a word in hand outranks whatever the pointer is passing over
-      suspendSelector: "html.is-dragging-word",
+      // A gesture that owns the pointer outranks whatever it passes over:
+      // the helix drag, and the open work viewer.
+      suspendSelector: ".exhibition__stage.is-dragging, html.viewer-open",
       proximity: 90,              // far: closed square + dot; near a control: the open spinning ring
       cursorColor: "#ffffff"      // difference blend: dark on paper, white on the dark sections
     });

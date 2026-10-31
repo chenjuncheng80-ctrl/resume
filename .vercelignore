@@ -1,0 +1,21 @@
+# Internal notes, dev tooling and local caches are kept in the repo but are
+# not part of the published site. Vercel reads this file, git does not.
+
+# Process notes and design history.
+AGENT_HANDOFF.md
+DESIGN.md
+IDEA.md
+RECONSTRUCTION.md
+TRANSITIONS-REVIEW.md
+README.md
+
+# Local preview / sync helpers and the regression suite.
+preview.bat
+sync.bat
+tools/
+
+# Local browser profiles used by the CDP probes (also gitignored).
+.chrome-probe/
+.chrome-review/
+.taste-skill/
+.workbuddy/

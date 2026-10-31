@@ -1,0 +1,346 @@
+/* =========================================================
+   SEAMS — the joints between chapters
+   ---------------------------------------------------------
+   A chapter used to end on a hard colour cut. Now each joint
+   is the place where one material becomes another:
+
+     .seam--strip   paper  ->  ink     (opening into the exhibition)
+     .seam--wash    ink    ->  white   (the exhibition developing into the index)
+     .seam--flush   white  <-> paper   (index, biography, contact)
+
+   Rule of construction: the seam matches the colour of both
+   neighbours *exactly* at its two edges, so the joint itself
+   is invisible. Only the surface in between changes. That is
+   the whole trick — no line is ever drawn where a chapter
+   ends, because the eye is given 150–250px of gradient in
+   which to forget it was counting.
+
+   Under the gradient sits the character field (js/ascii-ripple):
+   type that behaves like liquid, fading in the direction of
+   travel. It is the developer bath — the image comes apart
+   into letters as it dissolves into paper.
+
+   And under that, the slate: number, name, rule, note. The
+   recurring typographic furniture that announces a chapter
+   without drawing a rule across the page. Set in mono, sized
+   to be read only when you look for it.
+   ========================================================= */
+
+:root {
+  --seam-ink: #202724;
+  --seam-paper: #f0f1ed;
+  --seam-white: #fff;
+  --seam-hair: rgb(32 39 36 / .2);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --line: #e2e4df;
+}
+
+/* ---------- the joint ------------------------------------- */
+.seam {
+  --seam-fade: clamp(84px, 11vh, 150px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: var(--seam-fade);
+  overflow: hidden;
+  background: var(--seam-white);
+  color: var(--seam-ink);
+}
+
+/* The gradient is the seam's *background*, not a layer on top of it.
+   Everything inside the seam — the character field first of all — is
+   therefore painted above the surface, and nothing has to fight a
+   pseudo-element for stack order. */
+.seam {
+  background-color: var(--seam-base, var(--seam-white));
+  background-image: var(--seam-grad,
+    linear-gradient(to bottom, var(--seam-a, var(--seam-white)) 0%, var(--seam-b, var(--seam-paper)) 100%));
+  background-repeat: no-repeat;
+  background-position: top left;
+  background-size: 100% var(--seam-fade);
+}
+
+/* The character field rides inside the fade and is masked away
+   before the gradient reaches its light end, so the type never
+   sits on a surface that cannot hold it. */
+.seam__canvas {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: var(--seam-fade);
+  z-index: 0;              /* lowest content layer in the seam */
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 4%, rgb(0 0 0 / .48) 52%, transparent 97%);
+  mask-image: linear-gradient(to bottom, #000 4%, rgb(0 0 0 / .48) 52%, transparent 97%);
+}
+
+/* =========================================================
+   THE OPENING FIELD
+   ---------------------------------------------------------
+   The same character field, set into the paper of the first
+   chapter at 5% ink. At rest it is only tooth; drag the
+   pointer through it and the paper moves. Multiply blending
+   keeps the glyphs inside the sheet instead of floating over
+   it.
+   ========================================================= */
+.entrance__field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;                 /* the field is the paper itself: everything else sits on it */
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.entrance__scene    { z-index: 1; }
+.entrance__identity { z-index: 2; }
+.entrance__foot     { z-index: 3; }
+
+/* ---------- the slate ------------------------------------- */
+.seam__slate {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(11px, 1.3vw, 19px);
+  padding: clamp(12px, 1.6vh, 18px) var(--gutter);
+  font: 400 10.5px/1.35 var(--font-mono);
+  letter-spacing: .175em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.seam__no   { opacity: .48; font-variant-numeric: tabular-nums; }
+.seam__name { letter-spacing: .1em; }
+.seam__note { opacity: .42; }
+.seam__rule {
+  flex: 1 1 auto;
+  height: 1px;
+  min-width: 32px;
+  background: currentColor;
+  opacity: .26;
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* the marquee takes the rule's slot on the strip: a line that moves */
+.seam__marquee {
+  flex: 1 1 auto; min-width: 0; display: flex; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+  opacity: .82;
+}
+.seam__marquee .hero__marquee-track {
+  display: flex;
+  width: max-content;
+  animation: seam-marquee 34s linear infinite;
+  will-change: transform;
+}
+.seam__marquee .hero__marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  width: max-content;
+}
+.seam__marquee i { font-style: normal; font-size: 8px; opacity: .4; }
+@keyframes seam-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---------- 01 · paper into ink ----------------------------
+   The opening empties as it leaves; this is where the paper
+   loses its light. It ends in solid ink so the pinned
+   exhibition starts on the same colour it inherits. */
+.seam--strip {
+  --seam-fade: clamp(62px, 10vh, 152px);
+  --seam-base: var(--seam-ink);
+  --seam-grad: linear-gradient(to bottom,
+    var(--seam-paper) 0%,
+    #e2e5df 22%,
+    #c3c8c1 40%,
+    #979d97 58%,
+    #646c66 74%,
+    #3a423d 88%,
+    var(--seam-ink) 100%);
+  color: var(--seam-paper);
+}
+
+/* ---------- 02 · ink into white ---------------------------
+   The big one. The exhibition is a dark room; the index is a
+   white page. Instead of a cut, the dark slides through five
+   stops until it is daylight, and the type of the exhibition
+   is still visible in it as it goes. */
+.seam--wash {
+  --seam-fade: clamp(150px, 21vh, 264px);
+  --seam-base: var(--seam-white);
+  --seam-grad: linear-gradient(to bottom,
+    var(--seam-ink) 0%,
+    #2c3430 16%,
+    #4e5651 36%,
+    #7c837e 55%,
+    #aeb4ae 72%,
+    #d6dad5 87%,
+    var(--seam-white) 100%);
+  color: var(--seam-ink);
+}
+
+/* ---------- 03 / 04 · white into paper --------------------
+   Two neighbours that are almost the same colour. The joint
+   is not a boundary here, it is a change of light. */
+.seam--flush { --seam-fade: clamp(80px, 10vh, 142px); }
+.seam--flush[data-tone="white-paper"] { --seam-a: #fff; --seam-b: var(--seam-paper); --seam-base: var(--seam-paper); }
+.seam--flush[data-tone="paper-white"] { --seam-a: var(--seam-paper); --seam-b: #fff; --seam-base: #fff; }
+
+/* ---------- the seams absorb the section padding ----------
+   A seam already gives the eye room. Stacking 100px of section
+   padding on top of it would make the page feel stitched. */
+.section:has(+ .seam) { padding-bottom: clamp(34px, 4.2vw, 62px); }
+.seam + .section { padding-top: clamp(34px, 4.2vw, 62px); }
+.seam--wash + .section { padding-top: clamp(40px, 5vw, 74px); }
+
+/* =========================================================
+   CHAPTER RAIL
+   ---------------------------------------------------------
+   The one element that never stops. It is fixed, so it runs
+   through every seam untouched and makes five chapters read
+   as one document. Difference blending lets a single white
+   rule appear dark on paper and light on ink, without either
+   chapter knowing it exists.
+   ========================================================= */
+.rail { display: none; }
+
+@media (min-width: 1180px) and (hover: hover) {
+  .rail {
+    position: fixed;
+    right: clamp(10px, 1.1vw, 18px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 24;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 11px;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+  .rail__item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    height: 13px;
+    opacity: .5;
+    transition: opacity 300ms var(--ease-out);
+  }
+  .rail__no {
+    font: 400 9px/1 var(--font-mono);
+    letter-spacing: .1em;
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+  }
+  .rail__tick {
+    width: 13px;
+    height: 1px;
+    background: currentColor;
+    transition: width 480ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .rail__item.is-active { opacity: 1; }
+  .rail__item.is-active .rail__no { opacity: .85; }
+  .rail__item.is-active .rail__tick { width: 30px; }
+  .rail__item:hover { opacity: 1; }
+}
+
+/* =========================================================
+   GRAIN
+   ---------------------------------------------------------
+   One fixed sheet of film grain over the whole document, so
+   paper, ink and photograph all share a tooth. Blend mode
+   makes it read as grain on light *and* dark surfaces.
+   Desktop only: the layer is cheap but never free.
+   ========================================================= */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: .15;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+@media (max-width: 900px) { .grain { display: none; } }
+
+/* =========================================================
+   KICKERS — the marginal note above each chapter title
+   ========================================================= */
+.section__head h2::before {
+  content: attr(data-kicker);
+  display: block;
+  margin-bottom: clamp(11px, 1.3vw, 19px);
+  font: 400 10px/1 var(--font-mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: .9;
+}
+@media (max-width: 600px) {
+  .section__head h2::before { font-size: 9.5px; margin-bottom: 10px; }
+}
+
+/* A hairline under each chapter title, drawn left to right as the
+   chapter arrives. The title is uncovered, then the rule measures it. */
+.section__head { position: relative; }
+.section__head::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: clamp(-32px, -2.4vw, -20px);
+  height: 1px;
+  background: var(--seam-hair);
+  transform: scaleX(var(--head-rule, 0));
+  transform-origin: left center;
+}
+
+/* =========================================================
+   CARD DESCENT
+   ---------------------------------------------------------
+   works.js already watches every card and marks it .is-visible
+   when it enters the viewport. That signal was being written
+   with no CSS listening to it; this is the listener. Cards
+   rise out of the page instead of popping in.
+   ========================================================= */
+html.reveal-ready .card.reveal {
+  transition: opacity 760ms var(--ease-out), transform 760ms var(--ease-out);
+}
+html.reveal-ready .card.reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(26px);
+}
+html.reveal-ready .card.reveal.is-visible { opacity: 1; transform: none; }
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+@media (max-width: 600px) {
+  .seam--strip { --seam-fade: clamp(44px, 6vh, 82px); }
+  .seam--wash  { --seam-fade: clamp(118px, 17vh, 196px); }
+  .seam--flush { --seam-fade: clamp(52px, 7.5vh, 96px); }
+  .seam__slate {
+    font-size: 9.5px;
+    letter-spacing: .14em;
+    gap: 9px;
+    padding: 11px var(--gutter);
+  }
+  .seam__rule { min-width: 18px; }
+  .seam__marquee .hero__marquee-group { gap: 18px; padding-right: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seam__marquee .hero__marquee-track { animation: none; }
+  html.reveal-ready .card.reveal,
+  html.reveal-ready .card.reveal:not(.is-visible) { opacity: 1; transform: none; transition: none; }
+}

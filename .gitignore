@@ -4,3 +4,7 @@
 
 # Throwaway Chrome profile used by the CDP probes in tools/ (cdp_*.mjs).
 .chrome-probe/
+.chrome-review/
+
+# Local design exploration and browser diagnostics.
+.taste-skill/

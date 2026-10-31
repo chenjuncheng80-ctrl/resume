@@ -1,0 +1,114 @@
+/* =========================================================
+   Identity layer — the parts of the old site worth keeping.
+   Loaded last, but it only owns new components (chapter
+   ticker, reticle cursor, closing wordmark) and never
+   re-declares a layout rule that digital/exhibition already
+   decided. Layout fixes live in the file that owns them.
+   ========================================================= */
+
+/* ---------- Scrollbar: let the paper edge stay quiet ---------- */
+html { scrollbar-width: thin; scrollbar-color: #c2c6c1 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #c2c6c1; background-clip: content-box;
+  border: 3px solid transparent; border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: #a9aea8; background-clip: content-box; }
+
+/* ---------- Chapter ticker --------------------------------
+   Moved to css/seam.css: the strip is now the seam between
+   the opening and the exhibition, and it owns the marquee. */
+
+/* ---------- Closing wordmark --------------------------------
+   The old site ended on a word the width of the page. Kept,
+   because it is the one gesture a gallery layout cannot give. */
+.footer { padding-top: clamp(44px, 6vw, 92px); }
+.footer__name {
+  align-items: flex-start;
+  font-size: clamp(88px, 23vw, 360px);
+  line-height: .8;
+  letter-spacing: -.075em;
+  font-weight: 500;
+  margin-left: -.04em;
+}
+.footer__name span {
+  font-size: .62em; line-height: .86; font-weight: 200;
+  letter-spacing: 0;
+  margin-top: .06em;
+}
+.footer__meta { border-top: 1px solid #dfe1dc; }
+
+@media (max-width: 600px) {
+  .footer__name { font-size: 31vw; }
+  .footer__name span { font-size: .56em; }
+}
+
+/* ---------- Entrance parallax -------------------------------
+   scene.js writes --px / --py (-1..1) on .entrance__planes.
+   Each plane owns a depth so the cut-outs drift at different
+   speeds; the scroll timeline is untouched because it animates
+   the container, not these inner wrappers. */
+.scene-plane__inner {
+  width: 100%; height: 100%;
+  transform: translate3d(
+    calc(var(--px, 0) * var(--depth, 1) * 11px),
+    calc(var(--py, 0) * var(--depth, 1) * 9px), 0);
+  transition: transform 500ms cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+.scene-plane--0 .scene-plane__inner { --depth: 1.5; }
+.scene-plane--1 .scene-plane__inner { --depth: 1; }
+.scene-plane--2 .scene-plane__inner { --depth: .7; }
+.scene-plane--3 .scene-plane__inner { --depth: .45; }
+
+/* ---------- Target cursor (vanilla port of React Bits) ------
+   Reticle only on a fine pointer; touch keeps system behaviour. */
+html.target-cursor-on,
+html.target-cursor-on * { cursor: none !important; }
+
+.target-cursor-wrapper {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+}
+.target-cursor-dot {
+  position: absolute; left: 50%; top: 50%;
+  width: 4px; height: 4px;
+  background: #fff; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+.target-cursor-corner {
+  position: absolute; left: 50%; top: 50%;
+  width: 12px; height: 12px;
+  border: 3px solid #fff;
+  will-change: transform;
+}
+.corner-tl { transform: translate(-100%, -100%); border-right: none; border-bottom: none; }
+.corner-tr { transform: translate(0%, -100%);    border-left: none;  border-bottom: none; }
+.corner-br { transform: translate(0%, 0%);       border-left: none;  border-top: none; }
+.corner-bl { transform: translate(-100%, 0%);    border-right: none; border-top: none; }
+
+/* While the work viewer is open the reticle would fight the
+   native video controls — hand the pointer back. */
+html.viewer-open .target-cursor-wrapper { display: none; }
+html.target-cursor-on.viewer-open,
+html.target-cursor-on.viewer-open * { cursor: auto !important; }
+html.target-cursor-on.viewer-open button,
+html.target-cursor-on.viewer-open a { cursor: pointer !important; }
+
+@media (pointer: coarse) {
+  html.target-cursor-on,
+  html.target-cursor-on * { cursor: auto !important; }
+  .target-cursor-wrapper { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker .hero__marquee-track { animation: none; }
+  .scene-plane__inner { transition: none; transform: none; }
+}

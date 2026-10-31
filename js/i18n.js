@@ -17,89 +17,12 @@
 
   /* ---------- copy: matched by English text ---------- */
   var TEXT = {
-    /* nav + hero */
-    "Digital Resume": "數碼履歷",
     "About": "關於",
-    "Experience": "經驗",
-    "Skills": "技能",
-    "Portfolio": "作品集",
     "Contact": "聯絡",
-    "HI ! I am": "你好！我是",
-    "View Portfolio": "查看作品集",
-    "Download Resume": "下載履歷",
-    "Education": "教育",
-    "HKDI · Digital Media": "HKDI · 數碼媒體",
-
-    /* marquee + skills tags + portfolio categories */
     "Photography": "攝影",
-    "Street Documentary": "街頭紀實",
     "Video Editing": "影片剪輯",
-    "Motion Design": "動態設計",
-    "Live Production": "現場製作",
-
-    /* about */
-    "I'm Chan Chun Shing, a Digital Media student at the Hong Kong Design Institute (HKDI) with a documentary eye for street photography.":
-      "我是<strong>陳俊丞</strong>，香港知專設計學院（HKDI）數碼媒體系學生，以紀實的眼光拍攝街頭。",
-    "My work sits at the intersection of technical craft and everyday observation. I shoot the small, unguarded scenes — a shaded alley, a park bench, a corner convenience store — and turn them into quiet records of how a city lives.":
-      "我的作品介於技術與日常觀察之間。我拍下那些細小、不設防的場景——有蔭的小巷、公園長椅、轉角的便利店——並把它們變成城市如何生活的安靜紀錄。",
-    "Alongside photography, I produce and edit video with the Adobe Suite, build interactive prototypes in Unity, and have hands-on experience supporting live broadcast production. I'm driven by storytelling in every medium.":
-      "除了攝影，我亦用 Adobe 系列製作與剪輯影片、在 Unity 內製作互動原型，並有支援直播製作的實戰經驗。說故事是我在各種媒材背後的動力。",
-    "Languages spoken": "使用的語言",
-    "Years in service & production": "服務與製作年資",
-    "Curiosity for the street": "對街頭的好奇",
-
-    /* experience */
-    "Mar 2026 · 4 days": "2026 年 3 月 · 4 天",
-    "Hong Kong Design Institute": "香港知專設計學院",
-    "Live Stream Backstage Helper": "直播後台助理",
-    "Supported the production team during live sessions — scene coordination, timing cues, and real-time troubleshooting of minor technical issues.":
-      "在直播期間支援製作團隊——場景協調、時間提示，以及即時排除小型技術問題。",
-    "Moderated live chat and relayed key audience questions to the host.":
-      "管理直播聊天室，並把觀眾的重要提問轉達給主持人。",
-    "Assisted with post-stream wrap-up: equipment dismantling, data logging, and studio cleanup.":
-      "協助直播後的收尾工作：拆除器材、記錄資料、清理廠房。",
-    "Cashier & Service Crew": "收銀及服務員",
-    "Handled daily transactions accurately and assisted customers at the counter.":
-      "準確處理日常交易，並在櫃檯協助顧客。",
-    "Delivered quality front-of-house service — order taking and dining-area management.":
-      "提供優質的樓面服務——落單與用餐區管理。",
-    "Kept a clean, organised workspace to support smooth daily operations.":
-      "保持工作環境整潔有序，讓日常運作順暢。",
-    "School Media Control Crew": "校園媒體控制組",
-    "Ran the stage backstage for school events — operating lighting, sound, and video projection.":
-      "負責校園活動的後台運作——操作燈光、音響與影像投影。",
-    "Provided real-time audio-visual support during performances, handling cues and transitions.":
-      "在演出期間提供即時視聽支援，處理提示與轉場。",
-    "Set up, tested, and packed down AV equipment before and after each event.":
-      "每次活動前後負責架設、測試與收拾視聽器材。",
-
-    /* education */
-    "2025 – Present": "2025 – 至今",
-    "Higher Diploma in Digital Media": "數碼媒體高級文憑",
-    "Hong Kong Design Institute (HKDI)": "香港知專設計學院（HKDI）",
-    "Secondary School": "中學",
-
-    /* skills */
-    "Skills & Languages": "技能與語言",
-    "Tools": "工具",
-    "Adobe Suite — Photoshop, Premiere Pro, After Effects":
-      "Adobe 系列 — Photoshop、Premiere Pro、After Effects",
-    "Microsoft Office — Word, Excel, PowerPoint":
-      "Microsoft Office — Word、Excel、PowerPoint",
-    "Languages": "語言",
-    "Mandarin": "普通話",
-    "Native": "母語",
-    "Cantonese": "廣東話",
-    "Fluent": "流利",
-    "English": "英文",
-    "Conversational": "日常會話",
-    "Interests": "興趣",
-    "Gaming": "遊戲",
-    "Film": "電影",
-
-    /* portfolio */
-    "Selected Work": "精選作品",
     "All": "全部",
+    "Selected": "精選",
     "VFX": "視覺特效",
     "Motion Graphic": "動態圖形",
     "Retouching": "修圖",
@@ -114,37 +37,59 @@
     "Landscape Retouch": "風景修圖",
     "Generative Imagery": "生成式影像",
     "Motion Showreel": "動態作品集錦",
-    "Logo Animation": "商標動畫",
-
-    /* contact */
-    "Get in touch": "聯絡我",
-    "Have a project, a shoot, or a role in mind?": "有項目、拍攝或職位想談談？",
-    "Email": "電郵",
-    "Phone": "電話",
-    "Location": "地點",
-    "Sha Tin, New Territories, Hong Kong": "香港 新界 沙田",
-
-    /* footer */
-    "Designed in black & white — like the city I photograph.":
-      "以黑白設計——就像我拍攝的這座城市。"
+    "Logo Animation": "商標動畫"
   };
 
   /* ---------- copy: reached by key ----------
      Used where the English sentence is split by a dynamic node
      (the footer year) and so cannot be matched as plain text. */
   var KEYS = {
+    "scene.identity": "陳俊丞 · 香港",
+    "scene.statement": "數碼媒體學生。<br>香港。",
+    "scene.practice": "攝影 · 動態設計 · 數碼媒體",
+    "scene.enter": "捲動，進入我的世界",
+    "exhibit.heading": "影像的探索。",
+    "exhibit.identity": "陳俊丞 / Jax<br>香港 · 數碼媒體學生",
+    "exhibit.open": "查看作品",
+    "exhibit.index": "全部作品",
+    "digital.work": "作品",
+    "digital.about": "關於",
+    "digital.contact": "聯絡",
+    "digital.menu": "選單",
+    "digital.workTitle": "作品。",
+    "digital.workIntro": "攝影、想像中的世界與動態影像。<br>點開作品，看看完整畫面與創作介紹。",
+    "digital.aboutTitle": "影像背後。",
+    "digital.bio": "我是 Jax，一名在香港修讀數碼媒體的學生。我喜歡探索，一張影像還能變成甚麼。",
+    "digital.process": "屋頂的線條、街道、光線細微的變化。我從吸引目光的細節開始，再透過攝影、合成與動態設計繼續探索。",
+    "digital.study": "現正修讀數碼媒體高級文憑（2025 年至今），此前於台山商會中學就讀（2019–2025）。",
+    "digital.practice": "創作工具與語言",
+    "digital.language": "普通話（母語）· 廣東話（流利）· 英語（日常會話）",
+    "digital.experience": "螢幕以外",
+    "digital.liveTitle": "直播製作 / HKDI",
+    "digital.liveBody": "四天直播製作支援：協助時間提示、後台協調及直播後的器材整理。",
+    "digital.schoolTitle": "校園媒體控制組",
+    "digital.schoolBody": "於台山商會中學的校園活動中負責燈光、音響與影像投影。",
+    "digital.serviceTitle": "餐飲服務 / 爭鮮",
+    "digital.serviceBody": "處理日常收銀與顧客服務，在忙碌的團隊裡學習保持條理。",
+    "digital.hello": "聊聊吧。",
+    "chapter.exhibition": "展覽",
+    "chapter.work": "作品",
+    "chapter.about": "影像背後",
+    "chapter.contact": "聯絡我",
+    "digital.contactCopy": "關於作品、創作過程，<br>或者下一個想法。",
+    "digital.location": "現居香港沙田。",
+    "digital.footer": "攝影 / 動態設計 / 數碼媒體",
+    "digital.manage": "管理作品",
+    "hero.resume": "履歷 / CV",
+    "viewer.project": "作品筆記",
+    "viewer.original": "開啟原檔",
+    "viewer.retry": "重新嘗試播放",
+    "viewer.share": "複製作品連結",
     "skip": "跳至主要內容",
-    "hero.caption": "<span>陳俊丞</span><span>數碼媒體與攝影</span><span>香港</span>",
-    "hero.explore": "向下探索",
-    "namecard.note": "攝影 · 動態設計 · 數碼媒體",
-    "work.intro": "街頭觀察、動態影像，以及數碼媒體的創作實驗。",
-    "contact.intro": "想聊聊攝影、影片或數碼媒體項目？歡迎傳送訊息，與我交流。",
-    "contact.cta": "聊聊你的想法",
     "viewer.close": "關閉",
     "viewer.prev": "上一件",
     "viewer.next": "下一件",
-    "viewer.unavailable": "這段影片暫時無法播放，你仍可查看封面圖片。",
-    "footer.rights": "Chan Chun Shing（陳俊丞）。版權所有。"
+    "viewer.unavailable": "影片未能載入。你可重新嘗試播放，或開啟原檔觀看。"
   };
 
   /* ---------- document head ---------- */
@@ -165,7 +110,7 @@
     { sel: ".nav__brand", attr: "aria-label", en: "Home", zh: "首頁" },
     { sel: "#navLinks", attr: "aria-label", en: "Primary", zh: "主選單" },
     { sel: ".nav__toggle", attr: "aria-label", en: "Toggle menu", zh: "切換選單" },
-    { sel: ".filters", attr: "aria-label", en: "Portfolio categories", zh: "作品分類" }
+    { sel: "#workFilters", attr: "aria-label", en: "Portfolio categories", zh: "作品分類" }
   ];
 
   /* ---------- engine ---------- */

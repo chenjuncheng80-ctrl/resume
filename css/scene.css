@@ -1,0 +1,42 @@
+/* Minimal spatial identity, inspired by the reference's immersive structure. */
+:root{--bg:#f0f1ed;--ink:#242c2b;--muted:#626d69}
+.nav{background:var(--bg)}
+.entrance{height:calc(100svh - 80px);min-height:640px;position:relative;overflow:hidden;isolation:isolate;background:var(--bg)}
+.entrance__scene{position:absolute;inset:0;perspective:1200px;pointer-events:none}
+.entrance__sculpture{position:absolute;width:min(68vw,780px);height:auto;top:50%;left:56%;transform:translate(-50%,-50%) rotate(-12deg);color:#738780;opacity:.7}
+.entrance__identity{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);pointer-events:none}
+.entrance__identity>p:first-child{font-size:14px;letter-spacing:.01em;margin-bottom:28px}
+.entrance__identity h1{font-weight:400;font-size:clamp(120px,20vw,300px);line-height:.85;letter-spacing:-.085em;margin-left:-.065em}
+.entrance__statement{font-size:clamp(20px,2.3vw,34px);line-height:1.2;margin-top:32px;letter-spacing:-.035em}
+.entrance__foot{position:absolute;bottom:30px;left:0;right:0;display:flex;justify-content:space-between;gap:24px;align-items:end;font-size:14px}
+.entrance__foot>a{display:flex;gap:48px;align-items:center;min-height:44px}.entrance__foot>a span:last-child{font-size:28px}
+.entrance__planes{position:absolute;inset:0;transform-style:preserve-3d}
+.scene-plane{position:absolute;width:clamp(130px,17vw,270px);aspect-ratio:1.5;opacity:.85;transform-style:preserve-3d}
+.scene-plane img{width:100%;height:100%;object-fit:contain}
+.scene-plane--0{left:66%;top:14%;transform:rotateY(-24deg) rotateZ(9deg)}
+.scene-plane--1{left:78%;top:59%;transform:rotateY(-25deg) rotateZ(-8deg);width:clamp(110px,13vw,210px)}
+.scene-plane--2{left:39%;top:75%;transform:rotateY(22deg) rotateZ(-12deg);width:clamp(90px,11vw,170px)}
+.scene-plane--3{left:36%;top:7%;transform:rotateY(24deg) rotateZ(-7deg);width:clamp(90px,10vw,160px)}
+.hero__intro{padding-top:26px}.hero h1{font-size:clamp(24px,2.1vw,32px)}
+.work{background:#fdfdfb}.section__head h2{font-weight:400}.about{background:var(--bg)}
+@media(max-width:1000px){.entrance__sculpture{width:90vw;left:62%}.scene-plane--0{left:65%;top:17%}.scene-plane--3{left:42%;top:10%}}
+@media(max-width:600px){.entrance{height:calc(100svh - 68px);min-height:600px}.entrance__identity{top:43%}.entrance__identity>p:first-child{font-size:13px;margin-bottom:26px}.entrance__identity h1{font-size:40vw}.entrance__statement{font-size:23px;margin-top:26px}.entrance__sculpture{width:115vw;left:77%;top:47%;opacity:.55}.entrance__foot{bottom:20px;align-items:start;font-size:12px}.entrance__foot>p{max-width:16ch}.entrance__foot>a{gap:18px}.scene-plane{width:34vw}.scene-plane--0{left:62%;top:9%}.scene-plane--1{left:70%;top:72%;width:30vw}.scene-plane--2{left:19%;top:78%;width:23vw}.scene-plane--3{display:none}.hero h1{font-size:23px}}
+@media(min-height:540px){.entrance.has-scene-motion{min-height:0}}
+@media(max-height:539px){.entrance{height:600px;min-height:600px}.entrance__identity h1{font-size:160px}.entrance__sculpture{width:600px}}
+.work-viewer[open]{animation:project-enter 400ms cubic-bezier(.22,1,.36,1)}
+@keyframes project-enter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.work-viewer[open]{animation:none}}
+/* Vertical artwork helix: leave room above and below the foreground work. */
+.exhibition__stage{perspective:1200px}
+.exhibit{width:min(43vw,calc(var(--ratio,1.5)*36svh));max-width:690px}
+@media(max-width:1000px){.exhibit{width:min(49vw,calc(var(--ratio,1.5)*34svh))}}
+@media(max-width:600px){.exhibit{width:min(61vw,calc(var(--ratio,1.5)*29svh))}.exhibition__stage{perspective:800px}}
+.helix-guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--ink);stroke-width:.7;opacity:.13}
+.exhibition__track{z-index:1}
+@media(prefers-reduced-motion:reduce){.helix-guide{display:none}}
+.entrance-scroll-shell{height:calc(180svh - 80px);position:relative}
+.entrance-scroll-shell>.entrance.has-scene-motion{position:sticky;top:80px}
+@media(max-width:600px){.entrance-scroll-shell{height:calc(180svh - 68px)}.entrance-scroll-shell>.entrance.has-scene-motion{top:68px}}
+.exhibition-scroll-shell{position:relative}
+.exhibition-scroll-shell>.hero.is-scroll-exhibition{position:sticky;top:80px}
+@media(max-width:600px){.exhibition-scroll-shell>.hero.is-scroll-exhibition{top:68px}}

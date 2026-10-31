@@ -211,24 +211,36 @@
       row.dataset.index = String(i);
       row.appendChild(el("span", "row__grip", "⋮⋮"));
 
-      var thumb = document.createElement(kindOf(w.src || "") === "video" ? "video" : "img");
+      var thumb = document.createElement(kindOf(w.src || "") === "video" && !w.poster ? "video" : "img");
       thumb.className = "row__thumb";
-      thumb.src = w.src || "";
-      if (thumb.tagName === "VIDEO") thumb.muted = true;
+      thumb.src = w.poster || w.src || "";
+      if (thumb.tagName === "VIDEO") { thumb.muted = true; thumb.preload = 'none'; }
+      else { thumb.alt = ''; thumb.loading = 'lazy'; }
       row.appendChild(thumb);
 
       var body = el("div", "row__body");
       body.appendChild(el("div", "row__title", w.title || "(untitled)"));
-      body.appendChild(el("div", "row__meta", [catLabel(w.category), w.year, kindOf(w.src || "")].filter(Boolean).join(" · ")));
+      body.appendChild(el("div", "row__meta", [w.featured ? '★ Selected' : '', catLabel(w.category), w.year, kindOf(w.src || "")].filter(Boolean).join(" · ")));
       row.appendChild(body);
 
       var ops = el("div", "row__ops");
+      var up = miniBtn('↑', function () { moveWork(i, -1); });
+      up.disabled = i === 0; up.setAttribute('aria-label', 'Move up: ' + w.title); ops.appendChild(up);
+      var down = miniBtn('↓', function () { moveWork(i, 1); });
+      down.disabled = i === S.works.works.length - 1; down.setAttribute('aria-label', 'Move down: ' + w.title); ops.appendChild(down);
       ops.appendChild(miniBtn("Edit", function () { openWork(i); }));
       ops.appendChild(miniBtn("Delete", function () { deleteWork(i); }, true));
       row.appendChild(ops);
       box.appendChild(row);
     });
     bindDrag();
+  }
+
+  function moveWork(index, delta) {
+    var to = index + delta;
+    if (to < 0 || to >= S.works.works.length) return;
+    S.works.works.splice(to, 0, S.works.works.splice(index, 1)[0]);
+    markDirty(); renderWorks();
   }
 
   function miniBtn(label, fn, danger) {
@@ -256,10 +268,15 @@
     });
   }
 
-  var editing = { index: -1, media: null, poster: null };
+  var editing = { index: -1, media: null, poster: null, pending: 0 };
+  var previewURL = null;
+  var modalTrigger = null;
 
   function openWork(index) {
-    editing = { index: index, media: null, poster: null };
+    modalTrigger = document.activeElement;
+    editing = { index: index, media: null, poster: null, pending: 0 };
+    $('#btnSaveWork').disabled = false;
+    $('#mediaPick').value = ''; $('#posterPick').value = '';
     var w = index >= 0 ? S.works.works[index] : {
       id: uid("w"), title: "",
       category: (S.works.categories[0] && S.works.categories[0].id) || "",
@@ -278,21 +295,36 @@
 
     $$("[data-w]", $("#workModal")).forEach(function (n) {
       var k = n.getAttribute("data-w");
-      n.value = w[k] || "";
+      if (n.type === 'checkbox') n.checked = !!w[k];
+      else n.value = w[k] || "";
     });
 
     $("#mediaName").textContent = w.src || "No file chosen";
     $("#posterName").textContent = w.poster || "No poster";
     renderPreview(w.src, w.type);
     $("#workModal").hidden = false;
+    $('[data-w="title"]').focus();
   }
 
   function renderPreview(src, type) {
     var box = $("#mediaPreview");
+    var previous = box.querySelector('video');
+    if (previous) { previous.pause(); previous.removeAttribute('src'); previous.load(); }
+    if (previewURL && previewURL !== src) { if (URL.revokeObjectURL) URL.revokeObjectURL(previewURL); previewURL = null; }
     box.innerHTML = "";
     if (!src) { box.textContent = "no media"; return; }
     var m = type === "video" ? document.createElement("video") : document.createElement("img");
-    if (m.tagName === "VIDEO") m.muted = true;
+    if (m.tagName === "VIDEO") {
+      m.controls = true; m.playsInline = true; m.preload = 'metadata';
+      m.addEventListener('error', function () { toast('Video preview failed. Export MP4 as H.264 + AAC and choose it again. / 影片預覽失敗，請使用 H.264 編碼。', 'err'); });
+    }
+    var session = editing, selectedMedia = session.media;
+    m.addEventListener(type === 'video' ? 'loadedmetadata' : 'load', function () {
+      if (editing !== session || session.media !== selectedMedia) return;
+      var width = type === 'video' ? m.videoWidth : m.naturalWidth;
+      var height = type === 'video' ? m.videoHeight : m.naturalHeight;
+      if (width > 0 && height > 0) session.dimensions = { width: width, height: height };
+    });
     m.src = src;
     box.appendChild(m);
   }
@@ -300,34 +332,63 @@
   function pickMedia(file, which) {
     if (!file) return;
     if (file.size > 25 * 1024 * 1024) { toast("That file is over 25 MB — try a smaller export.", "err"); return; }
+    var type = file.type.indexOf('video/') === 0 ? 'video' : kindOf(file.name);
+    if (which === 'poster' && type !== 'image') { toast('Choose an image for the poster.', 'err'); return; }
+    if (which === 'media' && type !== 'video' && type !== 'image') { toast('Choose an image, MP4, or WebM video.', 'err'); return; }
+    var session = editing;
+    var sequence = (session[which + 'Sequence'] || 0) + 1;
+    session[which + 'Sequence'] = sequence;
+    session.pending++;
+    $('#btnSaveWork').disabled = true;
     GH.readFileBase64(file).then(function (b64) {
+      if (editing !== session || session[which + 'Sequence'] !== sequence) return;
       var path = uniquePath("assets/works", file.name);
-      var upload = { path: path, content: b64, size: file.size };
+      var upload = { path: path, content: b64, size: file.size, type: type };
       if (which === "poster") editing.poster = upload; else editing.media = upload;
       if (which === "poster") {
         $("#posterName").textContent = path;
       } else {
+        delete session.dimensions;
         $("#mediaName").textContent = path;
-        renderPreview(URL.createObjectURL(file), file.type.indexOf("video") === 0 ? "video" : "image");
+        $('[data-w="type"]').value = type;
+        var nextURL = URL.createObjectURL(file);
+        renderPreview(nextURL, type);
+        previewURL = nextURL;
       }
-    });
+    }).catch(function (error) { toast(error.message || 'Could not read the file. Try again.', 'err'); })
+      .finally(function () {
+        session.pending--;
+        if (editing === session) $('#btnSaveWork').disabled = session.pending > 0;
+      });
   }
 
   function saveWork() {
+    if (editing.pending) { toast('Wait for the file to finish loading.', 'err'); return; }
     var index = editing.index;
     var isNew = index < 0;
-    var w = isNew ? { id: uid("w") } : S.works.works[index];
+    var w = isNew ? { id: uid("w") } : Object.assign({}, S.works.works[index]);
+    var oldSrc = w.src, oldPoster = w.poster;
 
     $$("[data-w]", $("#workModal")).forEach(function (n) {
-      w[n.getAttribute("data-w")] = n.value.trim();
+      w[n.getAttribute("data-w")] = n.type === 'checkbox' ? n.checked : n.value.trim();
     });
-    if (editing.media) { S.uploads.push(editing.media); w.src = editing.media.path; }
-    if (editing.poster) { S.uploads.push(editing.poster); w.poster = editing.poster.path; }
+    if (editing.media) {
+      w.src = editing.media.path;
+      w.type = editing.media.type;
+      delete w.width; delete w.height;
+      if (!w.link || w.link === oldSrc || w.link === oldPoster || /^#/.test(w.link)) w.link = w.src;
+    }
+    if (editing.dimensions) { w.width = editing.dimensions.width; w.height = editing.dimensions.height; }
+    if (editing.poster) w.poster = editing.poster.path;
     if (!w.title) { toast("Give it a title first.", "err"); return; }
     if (!w.src) { toast("Pick an image or video file.", "err"); return; }
+    if (editing.media) S.uploads.push(editing.media);
+    if (editing.poster) S.uploads.push(editing.poster);
     if (isNew) S.works.works.push(w);
+    else S.works.works[index] = w;
 
     $("#workModal").hidden = true;
+    renderPreview('', 'image');
     markDirty();
     renderWorks();
     toast(isNew ? "Work added — publish to go live." : "Work updated.", "ok");
@@ -585,16 +646,33 @@
     $$("[data-close]").forEach(function (b) {
       b.addEventListener("click", function () {
         var m = b.closest(".modal");
-        if (m) m.hidden = true;
+        if (m) closeModal(m);
       });
     });
     $$(".modal").forEach(function (m) {
-      m.addEventListener("click", function (e) { if (e.target === m) m.hidden = true; });
+      m.addEventListener("click", function (e) { if (e.target === m) closeModal(m); });
+    });
+    document.addEventListener('keydown', function (event) {
+      var modal = $('.modal:not([hidden])');
+      if (!modal) return;
+      if (event.key === 'Escape') { event.preventDefault(); closeModal(modal); }
+      if (event.key === 'Tab') {
+        var focusable = $$('button:not(:disabled), input:not([hidden]), textarea, select, a[href]', modal);
+        var first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+      }
     });
 
     window.addEventListener("beforeunload", function (e) {
       if (S.dirty) { e.preventDefault(); e.returnValue = ""; }
     });
+  }
+
+  function closeModal(modal) {
+    modal.hidden = true;
+    if (modal.id === 'workModal') { renderPreview('', 'image'); editing = { index: -1, media: null, poster: null, pending: 0 }; }
+    if (modalTrigger && modalTrigger.isConnected) modalTrigger.focus();
   }
 
   function renderAll() {

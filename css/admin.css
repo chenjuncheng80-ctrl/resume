@@ -15,6 +15,12 @@
 body { font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.55; }
 a { color: inherit; }
 button { font: inherit; }
+[hidden] { display: none !important; }
+textarea { font: inherit; width: 100%; resize: vertical; min-height: 90px; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--paper); }
+.field--check { display: flex !important; flex-direction: row !important; align-items: center; gap: .65rem; }
+.field--check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ink); }
+.row__ops { flex-wrap: wrap; }
+.media__preview video { width: 100%; max-height: 230px; }
 
 /* ---------- bar ---------- */
 .bar {
@@ -144,9 +150,12 @@ button { font: inherit; }
 .modal__box {
   background: var(--paper); border-radius: 10px; width: 100%; max-width: 640px;
   box-shadow: 0 18px 60px rgba(0,0,0,0.22);
+  max-height: calc(100dvh - 2.5rem); overflow-y: auto;
 }
 .modal__box--sm { max-width: 460px; }
 .modal__head { display: flex; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+.modal__head { position: sticky; top: 0; z-index: 2; background: var(--paper); }
+.modal__foot { position: sticky; bottom: 0; z-index: 2; background: var(--paper); }
 .modal__head h3 { font-size: 1rem; font-weight: 600; }
 .modal__x { margin-left: auto; background: none; border: 0; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--muted); }
 .modal__body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
@@ -158,6 +167,9 @@ button { font: inherit; }
   display: grid; place-items: center; overflow: hidden; font-family: var(--font-mono); font-size: 0.6rem; color: var(--muted);
 }
 .media__preview img, .media__preview video { width: 100%; height: 100%; object-fit: cover; }
+.media:has(video) { flex-direction: column; }
+.media__preview:has(video) { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.media__preview video { object-fit: contain; min-height: 180px; }
 .media__pick { display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
 
 /* ---------- toast ---------- */
@@ -173,4 +185,5 @@ button { font: inherit; }
 @media (max-width: 640px) {
   .form__grid, .auth__grid { grid-template-columns: 1fr; }
   .row { flex-wrap: wrap; }
+  .field input, .field textarea, .field select { font-size: 16px; }
 }

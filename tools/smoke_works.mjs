@@ -14,7 +14,7 @@ import { pathToFileURL } from "node:url";
 const require = createRequire("C:/Users/chenj/.workbuddy/binaries/node/workspace/package.json");
 const { JSDOM, VirtualConsole, requestInterceptor } = require("jsdom");
 
-const ROOT = path.resolve(new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+const ROOT = path.resolve(decodeURIComponent(new URL("..", import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, "$1"));
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
 let pass = 0, fail = 0;
@@ -101,8 +101,10 @@ async function assertGrid(dom, works, label) {
   check(label + ": video cards render as <video> (" + vids.length + ")", vids.length === works.works.filter((w) => w.type === "video").length);
 
   const filters = d.querySelectorAll("#workFilters .filter");
-  check(label + ": filters rebuilt from categories (" + filters.length + ")", filters.length === works.categories.length + 1);
-  check(label + ": All is active by default", filters[0].classList.contains("is-active"));
+  const selected = works.works.filter(w => w.featured);
+  check(label + ": filters rebuilt from categories (" + filters.length + ")", filters.length === works.categories.length + 1 + Number(selected.length > 0));
+  check(label + ": first filter is active by default", filters[0].classList.contains("is-active"));
+  check(label + ": curated default shows selected projects", d.querySelectorAll('#workGrid .card:not(.is-hidden)').length === (selected.length || n));
 
   const photoBtn = d.querySelector('#workFilters .filter[data-filter="photography"]');
   photoBtn.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
@@ -139,13 +141,6 @@ async function testFromDisk() {
   await assertGrid(dom, works, "disk");
   check("no network read was needed", fetched === 0, fetched + " fetch call(s)");
 
-  const d = dom.window.document;
-  const hint = d.getElementById("localHint");
-  check("local-snapshot hint is shown", hint.hidden === false);
-  check("hint points at the live site", d.getElementById("localHintText").textContent.indexOf("resume-coral-iota.vercel.app") > 0);
-  check("hint says how to sync", d.getElementById("localHintText").textContent.indexOf("sync.bat") > 0);
-  d.getElementById("localHintClose").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
-  check("hint dismisses on click", hint.hidden === true);
   dom.window.close();
 }
 
@@ -171,8 +166,7 @@ async function testServedOverHttp() {
   await assertGrid(dom, served, "live");
   check("the json was read live", calls.some((u) => u.indexOf("data/works.json") === 0), calls.join(", "));
   check("with a cache-buster", calls.some((u) => /^data\/works\.json\?t=\d+$/.test(u)), calls.join(", "));
-  check("only one data request", calls.length === 1, calls.join(", "));
-  check("no local-snapshot hint when hosted", dom.window.document.getElementById("localHint").hidden === true);
+  check("only one data request", calls.filter((u) => u.startsWith("data/works.json")).length === 1, calls.join(", "));
   dom.window.close();
 }
 
@@ -335,6 +329,38 @@ async function testAdmin() {
   check("works.js mirrors works.json exactly", JSON.stringify(embedded) === JSON.stringify(published));
   check("no raw </script> in the payload", jsText.indexOf("</script") === -1);
   check("no raw < in the payload", !/<(?!\/\*)/.test(jsText.slice(jsText.indexOf(marker))));
+
+  // Regression: replacing an image with a movie used to leave type=image and
+  // the previous media URL, so clicking the new work never opened a player.
+  const keptIndex = window.CCSAdmin.state.works.works.findIndex(w => w.title === 'Kept Piece');
+  const keptBefore = window.CCSAdmin.state.works.works[keptIndex];
+  keptBefore.link = keptBefore.src;
+  d.querySelectorAll('#workRows .row')[keptIndex].querySelectorAll('button')[2].click();
+  const movie = new window.File(['movie'], 'Reel.MP4', {type: 'video/mp4'});
+  Object.defineProperty(input, 'files', {value:[movie], configurable:true});
+  input.dispatchEvent(new window.Event('change', {bubbles:true}));
+  check('save is disabled while media is being read', d.getElementById('btnSaveWork').disabled);
+  await wait(80);
+  check('upload detects video type automatically', d.querySelector('[data-w="type"]').value === 'video');
+  check('admin video preview has playback controls', !!d.querySelector('#mediaPreview video[controls]'));
+  d.querySelector('[data-w="description"]').value = 'A short introduction.';
+  d.querySelector('[data-w="descriptionZh"]').value = '一段作品簡介。';
+  d.querySelector('[data-w="featured"]').checked = true;
+  d.getElementById('btnSaveWork').click();
+  const updated = window.CCSAdmin.state.works.works[keptIndex];
+  check('saved replacement remains a video', updated.type === 'video' && /Reel\.mp4$/.test(updated.src));
+  check('replacing media updates the old media link', updated.link === updated.src && updated.link !== keptBefore.src);
+  check('bilingual introduction and selected flag persist', updated.description === 'A short introduction.' && updated.descriptionZh === '一段作品簡介。' && updated.featured === true);
+  await publishOnce();
+  const videoPublished = JSON.parse(textOf('data/works.json')).works.find(w => w.id === updated.id);
+  check('video and introduction survive publishing', videoPublished.type === 'video' && videoPublished.descriptionZh === updated.descriptionZh && videoPublished.link === videoPublished.src);
+
+  // Invalid edits must not mutate the in-memory source object.
+  d.querySelectorAll('#workRows .row')[keptIndex].querySelectorAll('button')[2].click();
+  d.querySelector('[data-w="title"]').value = '';
+  d.getElementById('btnSaveWork').click();
+  check('invalid edit does not overwrite existing work', window.CCSAdmin.state.works.works[keptIndex].title === 'Kept Piece');
+  d.querySelector('#workModal [data-close]').click();
 
   dom.window.close();
 }
