@@ -35,23 +35,6 @@
   var viewerIndex = 0;
   var viewerTrigger = null;
   var unavailable = {};
-  var currentWork = null;
-  var originalHash = null;
-
-  function copyFor(work, field) {
-    return (isChinese() && work[field + 'Zh']) || work[field] || '';
-  }
-  function descriptionFor(work) {
-    return copyFor(work, 'description') || (isChinese() ? '一項持續探索中的創作。' : 'An exploration from my ongoing creative practice.');
-  }
-  function releaseMedia(box) {
-    box.querySelectorAll('video').forEach(function (video) {
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-    });
-    box.replaceChildren();
-  }
 
   function isChinese() { return window.CCSI18n && window.CCSI18n.get() === "zh"; }
   function visibleCards() {
@@ -77,29 +60,16 @@
     var work = state.data.works[Number(card.getAttribute("data-work-index"))];
     var box = document.getElementById("viewerMedia");
     var notice = document.getElementById("viewerNotice");
-    currentWork = work;
-    releaseMedia(box);
+    var previousVideo = box.querySelector("video");
+    if (previousVideo) previousVideo.pause();
+    box.replaceChildren();
     notice.hidden = true;
-    document.getElementById('viewerRetry').hidden = true;
-    document.getElementById('viewerShareStatus').textContent = '';
     document.getElementById("viewerTitle").textContent = card.querySelector(".card__title").textContent;
     document.getElementById("viewerMeta").textContent = card.querySelector(".card__cat").textContent +
       (work.year ? " · " + work.year : "");
     document.getElementById("viewerPosition").textContent = (index + 1) + " / " + cards.length;
     document.getElementById("viewerPrev").disabled = index === 0;
     document.getElementById("viewerNext").disabled = index === cards.length - 1;
-    document.getElementById('viewerDescription').textContent = descriptionFor(work);
-    var details = document.getElementById('viewerDetails');
-    details.replaceChildren();
-    [['focus', isChinese() ? '創作重點' : 'Focus'], ['tools', isChinese() ? '工具 / 媒材' : 'Tools / medium']].forEach(function (entry) {
-      var value = copyFor(work, entry[0]);
-      if (!value) return;
-      var row = document.createElement('div'), term = document.createElement('dt'), definition = document.createElement('dd');
-      term.textContent = entry[1]; definition.textContent = value;
-      row.appendChild(term); row.appendChild(definition); details.appendChild(row);
-    });
-    document.getElementById('viewerOriginal').href = work.src;
-    if (viewer.open) history.replaceState(null, '', '#project=' + encodeURIComponent(work.id));
 
     function cover() {
       if (work.poster) {
@@ -111,16 +81,15 @@
       notice.hidden = false;
     }
     if (work.type === "video") {
+      if (unavailable[work.src]) { cover(); return; }
       var video = document.createElement("video");
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";
       if (work.poster) video.poster = work.poster;
       video.addEventListener("error", function () {
-        if (box.contains(video)) {
-          cover();
-          document.getElementById('viewerRetry').hidden = false;
-        }
+        unavailable[work.src] = true;
+        if (box.contains(video)) cover();
       });
       video.src = work.src;
       box.appendChild(video);
@@ -135,35 +104,24 @@
   function openWork(card) {
     if (!viewer || !viewer.showModal) return false;
     viewerTrigger = card;
-    originalHash = location.hash.indexOf('#project=') === 0 ? '#work' : location.hash;
     showWork(visibleCards().indexOf(card));
     viewer.showModal();
     document.documentElement.classList.add("viewer-open");
     pausePreviews();
-    if (currentWork) history.replaceState(null, '', '#project=' + encodeURIComponent(currentWork.id));
     return true;
   }
 
   if (viewer) {
-    document.getElementById('viewerRetry').addEventListener('click', function () { showWork(viewerIndex); });
-    document.getElementById('viewerShare').addEventListener('click', function () {
-      if (!currentWork) return;
-      var url = location.href.split('#')[0] + '#project=' + encodeURIComponent(currentWork.id);
-      var status = document.getElementById('viewerShareStatus');
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(function () {
-        status.textContent = isChinese() ? '連結已複製' : 'Link copied';
-      }).catch(function () { status.textContent = url; });
-      else status.textContent = url;
-    });
     document.getElementById("viewerClose").addEventListener("click", function () { viewer.close(); });
     document.getElementById("viewerPrev").addEventListener("click", function () { showWork(viewerIndex - 1); });
     document.getElementById("viewerNext").addEventListener("click", function () { showWork(viewerIndex + 1); });
     viewer.addEventListener("close", function () {
       if (viewer.open) return;
       var media = document.getElementById("viewerMedia");
-      releaseMedia(media);
+      var video = media.querySelector("video");
+      if (video) video.pause();
+      media.replaceChildren();
       document.documentElement.classList.remove("viewer-open");
-      if (location.hash.indexOf('#project=') === 0) history.replaceState(null, '', location.pathname + location.search + (originalHash || '#work'));
       if (viewerTrigger && viewerTrigger.isConnected) viewerTrigger.focus({ preventScroll: true });
       if (videoIO) document.querySelectorAll("#" + GRID_ID + " video[src]").forEach(function (v) {
         videoIO.unobserve(v);
@@ -272,7 +230,6 @@
     box.innerHTML = "";
 
     var defs = [{ id: "all", label: "All" }].concat(state.data.categories || []);
-    if (state.data.works.some(function (w) { return w.featured; })) defs.unshift({ id: 'selected', label: 'Selected' });
     defs.forEach(function (c) {
       var b = document.createElement("button");
       b.className = "filter" + (c.id === state.filter ? " is-active" : "");
@@ -298,8 +255,7 @@
     var visibleIndex = 0;
     Array.prototype.forEach.call(cards, function (card) {
       var cats = (card.getAttribute("data-category") || "").split(" ");
-      var work = state.data.works[Number(card.getAttribute('data-work-index'))];
-      var show = id === "all" || (id === 'selected' ? work.featured : cats.indexOf(id) !== -1);
+      var show = id === "all" || cats.indexOf(id) !== -1;
       if (show) {
         card.classList.remove("is-hidden");
         card.classList.add("is-visible");
@@ -323,7 +279,6 @@
       }
     });
     updateCount();
-    document.dispatchEvent(new CustomEvent('works:layout'));
   }
 
   /* ---------- cards ---------- */
@@ -359,14 +314,6 @@
 
       var frame = document.createElement("div");
       frame.className = "card__media";
-      if (w.width > 0 && w.height > 0) frame.style.setProperty('--ratio', w.width / w.height);
-      function rememberRatio(width, height) {
-        if (!(width > 0 && height > 0)) return;
-        frame.style.setProperty('--ratio', width / height);
-        w.width = width; w.height = height;
-        document.dispatchEvent(new CustomEvent('works:ratio', { detail: { id: w.id, ratio: width / height } }));
-        document.dispatchEvent(new CustomEvent('works:layout'));
-      }
       var media;
       if (w.type === "video" && w.src) {
         media = document.createElement("video");
@@ -376,8 +323,7 @@
         media.muted = true;
         media.loop = true;
         media.playsInline = true;
-        media.preload = w.width && w.height ? "none" : "metadata";
-        media.addEventListener('loadedmetadata', function () { rememberRatio(media.videoWidth, media.videoHeight); });
+        media.preload = "none";
         media.addEventListener("error", function () {
           unavailable[w.src] = true;
           media.removeAttribute("src");
@@ -391,8 +337,6 @@
         media.alt = w.alt || w.title || "";
         media.setAttribute("loading", "lazy");
         media.setAttribute("decoding", "async");
-        if (w.width && w.height) { media.width = w.width; media.height = w.height; }
-        media.addEventListener('load', function () { rememberRatio(media.naturalWidth, media.naturalHeight); });
       }
       frame.appendChild(media);
       var open = document.createElement("span");
@@ -417,14 +361,6 @@
       overlay.appendChild(title);
       overlay.appendChild(year);
       a.appendChild(overlay);
-      var summary = document.createElement('p');
-      summary.className = 'card__summary';
-      summary.textContent = descriptionFor(w);
-      overlay.appendChild(summary);
-      var number = document.createElement('span');
-      number.className = 'card__number';
-      number.textContent = String(i + 1).padStart(2, '0');
-      frame.appendChild(number);
 
       a.style.setProperty("--i", String(i));
       grid.appendChild(a);
@@ -449,7 +385,6 @@
       if (grid) window.CCSI18n.apply(grid);
     }
     updateCount();
-    document.dispatchEvent(new CustomEvent('works:render'));
   }
 
   /* Opening index.html by double-clicking gives you a snapshot of whatever was
@@ -494,9 +429,7 @@
     localNotice();
     load().then(function (data) {
       state.data = data;
-      state.filter = data.works.some(function (work) { return work.featured; }) ? 'selected' : 'all';
       renderAll();
-      openHash();
     }).catch(function (err) {
       var grid = document.getElementById(GRID_ID);
       if (!grid) return;
@@ -514,28 +447,6 @@
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) pausePreviews();
     });
-    document.addEventListener('click', function (event) {
-      var link = event.target.closest('[data-open-work]');
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      if (openById(link.getAttribute('data-open-work'))) { viewerTrigger = link; event.preventDefault(); }
-    });
-    window.addEventListener('hashchange', function () {
-      if (location.hash.indexOf('#project=') === 0) openHash();
-      else if (viewer && viewer.open) viewer.close();
-    });
-  }
-
-  function openById(id) {
-    var card = Array.prototype.find.call(document.querySelectorAll('#' + GRID_ID + ' .card'), function (node) {
-      return state.data.works[Number(node.getAttribute('data-work-index'))].id === id;
-    });
-    if (!card) return false;
-    if (card.classList.contains('is-hidden')) applyFilter('all');
-    return openWork(card);
-  }
-  function openHash() {
-    if (!state.data || location.hash.indexOf('#project=') !== 0) return;
-    try { openById(decodeURIComponent(location.hash.slice(9))); } catch (e) {}
   }
 
   window.CCSWorks = { state: state, render: renderAll };

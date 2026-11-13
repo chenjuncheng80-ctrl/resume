@@ -71,7 +71,6 @@
       </div>
     </div>
     <p class="hint">Drag a row to reorder. Nothing changes on the live site until you hit <strong>Publish</strong>.</p>
-    <p class="hint">精選作品會排在首頁前列。點 Edit 可編輯中英文簡介；影片建議使用 MP4（H.264 + AAC）。上傳後請先用預覽播放器確認，再儲存及發布。</p>
     <ul class="rows" id="workRows"></ul>
   </section>
 
@@ -101,7 +100,7 @@
 </main>
 
 <!-- ===== work editor ===== -->
-<div class="modal" id="workModal" role="dialog" aria-modal="true" aria-labelledby="workModalTitle" hidden>
+<div class="modal" id="workModal" hidden>
   <div class="modal__box">
     <header class="modal__head"><h3 id="workModalTitle">Edit work</h3><button class="modal__x" data-close type="button">×</button></header>
     <div class="modal__body">
@@ -114,15 +113,6 @@
         </label>
       </div>
       <label class="field"><span>Alt text (optional)</span><input data-w="alt" placeholder="Used by screen readers and as a fallback caption" /></label>
-      <label class="field field--check"><input type="checkbox" data-w="featured" /><span>Selected project / 首頁精選</span></label>
-      <label class="field"><span>Project introduction / 英文簡介</span><textarea data-w="description" rows="3" placeholder="A few words about the idea, what you made, and what to look for."></textarea></label>
-      <label class="field"><span>Chinese introduction / 中文簡介</span><textarea data-w="descriptionZh" rows="3" placeholder="簡單介紹作品的想法、內容與值得留意的地方。"></textarea></label>
-      <div class="form__grid">
-        <label class="field"><span>Creative focus / 英文創作重點</span><input data-w="focus" placeholder="Composition · Colour · Timing" /></label>
-        <label class="field"><span>中文創作重點</span><input data-w="focusZh" placeholder="構圖 · 色彩 · 時間節奏" /></label>
-        <label class="field"><span>Tools or medium / 英文工具或媒材</span><input data-w="tools" placeholder="Only list tools you used" /></label>
-        <label class="field"><span>中文工具或媒材</span><input data-w="toolsZh" /></label>
-      </div>
       <label class="field"><span>Link when clicked (optional)</span><input data-w="link" placeholder="#contact" /></label>
       <div class="field">
         <span>Media file</span>
@@ -132,7 +122,6 @@
             <button class="btn btn--ghost" id="btnPickMedia" type="button">Choose file…</button>
             <input type="file" id="mediaPick" accept="image/*,video/*" hidden />
             <p class="hint" id="mediaName">No file chosen</p>
-            <p class="hint">MP4: H.264 video + AAC audio, or WebM · up to 25 MB. Type is detected automatically. / 自動識別影片類型。</p>
           </div>
         </div>
       </div>
@@ -154,7 +143,7 @@
 </div>
 
 <!-- ===== category editor ===== -->
-<div class="modal" id="catModal" role="dialog" aria-modal="true" aria-label="Categories" hidden>
+<div class="modal" id="catModal" hidden>
   <div class="modal__box modal__box--sm">
     <header class="modal__head"><h3>Categories</h3><button class="modal__x" data-close type="button">×</button></header>
     <div class="modal__body">

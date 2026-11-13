@@ -208,9 +208,8 @@
     parallaxOn: true,
     cursorColor: "#ffffff",
     cursorColorOnTarget: null,
-    // How far from a target's edge (px) the ring starts to open. Beyond it the
-    // cursor rests as a closed square with a centre dot; closing in on a
-    // control, the arms separate and the ring starts to spin.
+    // How far from a target's edge (px) the ring starts to open. The closed
+    // square turns slowly, then opens and speeds up as it nears a control.
     proximity: 90,
     // Micro-parallax budget in px. 0 (default) welds the brackets to the
     // target's corners: the mouse can roam inside a button and nothing moves.
@@ -227,9 +226,7 @@
 
   var BORDER_WIDTH = 3;
   var CORNER_SIZE = 12;
-  // Below this openness the ring is treated as closed: the spin settles and the
-  // square sits axis-aligned rather than frozen at whatever angle it reached.
-  var SPIN_MIN = 0.06;
+  var IDLE_SPIN_DURATION = 18; // seconds per full rotation
 
   function TargetCursor(options) {
     var o = {};
@@ -439,20 +436,13 @@
     this.open = open;
   };
 
-  /* --- spin: only while the ring is open --------------------------------- */
+  /* --- spin while unlocked --------------------------------------------- */
   TargetCursor.prototype._tickSpin = function (dt) {
     if (this.reduceMotion) return;
-    if (this.open > SPIN_MIN) {
-      this.rotation = (this.rotation + (360 * dt) / Math.max(0.05, this.o.spinDuration)) % 360;
-    } else if (this.rotation !== 0) {
-      // Settle upright. The closed state is an axis-aligned square, so freezing
-      // wherever the spin happened to stop would leave it sitting as a diamond.
-      var d = ((0 - this.rotation + 540) % 360) - 180;     // shortest signed way to 0
-      this.rotation = (this.rotation + d * Math.min(1, dt * 7) + 360) % 360;
-      if (this.rotation < 0.3 || this.rotation > 359.7) this.rotation = 0;
-    } else {
-      return;                                              // already settled
-    }
+    var idleSpeed = 360 / IDLE_SPIN_DURATION;
+    var openSpeed = 360 / Math.max(0.05, this.o.spinDuration);
+    var speed = idleSpeed + (openSpeed - idleSpeed) * this.open;
+    this.rotation = (this.rotation + speed * dt) % 360;
     this.wrapAnim.set({ rotation: this.rotation });
   };
 
@@ -724,32 +714,10 @@
 
   /* =========================================================
      5. Default wiring for this site
-     Every interactive control: buttons, nav links, filter pills,
-     portfolio cards, contact rows, education cards, tags.
-     Trim the list here if any of them should keep the plain arrow.
      ========================================================= */
-  TargetCursor.SITE_TARGETS = [
-    ".nav__brand",
-    ".nav__links a",
-    ".nav__toggle",
-    ".lang-switch__opt",
-    ".entrance__foot a",
-    ".exhibition__caption > a",
-    ".exhibition__buttons button",
-    ".exhibition__index",
-    ".filter",
-    ".card",
-    ".exhibit",
-    ".text-link",
-    ".contact__email",
-    ".work-viewer a",
-    ".work-viewer button"
-  ].join(", ");
+  TargetCursor.SITE_TARGETS = "a[href], button:enabled, details > summary:first-of-type";
 
   function boot() {
-    // A reticle is a precision affordance; a finger has neither hover nor a
-    // pointer to place. Skip the whole ticker on touch-only devices.
-    if (global.matchMedia && !global.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
     TargetCursor.autoInit({
       targetSelector: TargetCursor.SITE_TARGETS,
       spinDuration: 2,
@@ -757,10 +725,9 @@
       hoverDuration: 0.2,
       parallaxOn: true,
       parallaxAmount: 0,      // brackets weld to the corners, nothing drifts
-      // A gesture that owns the pointer outranks whatever it passes over:
-      // the helix drag, and the open work viewer.
-      suspendSelector: ".exhibition__stage.is-dragging, html.viewer-open",
-      proximity: 90,              // far: closed square + dot; near a control: the open spinning ring
+      // a word in hand outranks whatever the pointer is passing over
+      suspendSelector: "html.is-dragging-word",
+      proximity: 90,              // controls start opening the square within 90px
       cursorColor: "#ffffff"      // difference blend: dark on paper, white on the dark sections
     });
   }
