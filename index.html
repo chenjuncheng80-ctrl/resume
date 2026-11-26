@@ -2,7 +2,7 @@
 <html lang="en" data-page-node-id="D4HgEfUAQjzW3E4KEfK0OY">
 <head data-page-node-id="MaQxhF0kiZBqvTp4vrVL6Q">
   <meta charset="UTF-8" data-page-node-id="fDGe0atzj3EhIyMwVqr3vn" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="cbpTsrZvweK08k6n8cGOIT" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" data-page-node-id="cbpTsrZvweK08k6n8cGOIT" />
   <!-- the paper colour in the phone's own chrome (Safari address bar, Android
        status bar), so the browser frame does not cut a dark band across it -->
   <meta name="theme-color" content="#faf9f6" />
@@ -86,10 +86,9 @@
       data-drop-radius="26"></canvas>
     <div class="hero__stage" data-page-node-id="Pzd5A0zpiUI4Zpojw4M1c8">
       <h1 class="hero__title" data-page-node-id="vgqL737hNgyDCAzTanmvZE">
-        <span class="hero__title-text" data-tilt-3d
-              data-tilt="10" data-tilt-perspective="1100" data-tilt-ease="0.12">
-          <span class="hero__title-heavy" data-i18n="hero.greeting">Hi, I’m</span>
-          <span class="hero__title-light">Jax.</span>
+        <span class="hero__title-text" data-tilt-3d>
+          <span class="hero__title-light" data-i18n="hero.greeting">Hi, I’m</span>
+          <span class="hero__title-heavy">Jax.</span>
         </span>
       </h1>
       <div class="hero__actions">
@@ -131,6 +130,7 @@
                 <span class="contents__arrow" aria-hidden="true">↘</span>
               </a>
               <ul class="contents__projects">
+                <li><a href="#king-of-kowloon" data-i18n="fyp.title">The King of Kowloon</a></li>
                 <li><a href="#desert-whale">Desert Whale</a></li>
                 <li><a href="#eco-film">Eco</a></li>
                 <li><a href="#rooftops">Rooftops &amp; Moon</a></li>
@@ -152,14 +152,18 @@
         </div>
 
         <div class="about__bio reveal">
-          <p data-i18n="about.bio.first">I’m Chan Chun Shing, a <strong>Digital Media student at the Hong Kong Design Institute</strong>. I work in photography, image compositing and motion design.</p>
-          <p data-i18n="about.bio.second">In <strong>street photography</strong>, I’m drawn to scenes I might otherwise walk past: a shaded alley, a park bench, a corner shop. In compositing and animation, I look at how framing and timing change what the viewer notices first.</p>
-          <p data-i18n="about.bio.third">I also build <strong>interactive prototypes in Unity</strong> and have supported live productions. For an HKDI live stream, I helped coordinate scenes and timing cues and relayed questions from the chat to the host.</p>
+          <p data-i18n="about.bio.first">I’m Jax, a Digital Media student at Hong Kong Design Institute. When I photograph the city, I look for the details I’d usually walk past, like the moon above a tiled roof or the light at the end of an alley.</p>
+          <p data-i18n="about.bio.second">I brought that curiosity into <strong>The King of Kowloon</strong>, my final-year project. I led the design of a virtual street corner where visitors can pick up a brush and trace Tsang Tsou Choi’s lettering. I designed the brush to leave ink on contact, so lifting it ends the stroke as it would on paper.</p>
+          <p data-i18n="about.bio.recognition">I received the <strong>Best Student Film Award</strong> at Independent International Shorts for <em>Grandma’s Smile</em>.</p>
+          <div class="about__actions">
+            <a class="portfolio-link" href="#king-of-kowloon"><span data-i18n="about.viewFyp">View my final-year project</span><span aria-hidden="true">↘</span></a>
+            <a class="portfolio-link" href="#rooftops"><span data-i18n="about.viewPhotos">View my photography</span><span aria-hidden="true">↘</span></a>
+          </div>
         </div>
 
         <div class="about__background reveal">
-          <div>
-            <h3 class="about__label" data-i18n="about.education">Education &amp; Experience</h3>
+          <details class="about-fold about-fold--background" name="about-info">
+            <summary class="about__label" data-i18n="about.education">Education &amp; Experience</summary>
             <dl class="about__history">
               <div>
                 <dt>2025 – Present</dt>
@@ -174,16 +178,12 @@
                 <dd>School Media Control Crew</dd>
               </div>
             </dl>
-          </div>
+          </details>
 
-          <div>
-            <h3 class="about__label" data-i18n="about.recognition">Awards &amp; Selections</h3>
+          <details class="about-fold about-fold--background" name="about-info">
+            <summary class="about__label" data-i18n="about.recognition">Awards &amp; Selections</summary>
             <p class="about__film" data-i18n="about.grandma">Grandma’s Smile</p>
             <dl class="about__history">
-              <div>
-                <dt data-i18n="about.bestStudentFilm">Best Student Film Award</dt>
-                <dd>Independent International Shorts</dd>
-              </div>
               <div>
                 <dt data-i18n="about.realeAward">Certificate of Award</dt>
                 <dd>Reale Film Festival</dd>
@@ -197,10 +197,24 @@
                 <dd data-i18n="about.macauFestival">13th Macau International Micro-Movie Festival · 2023</dd>
               </div>
             </dl>
-          </div>
+            <dl class="about__history about__award-list">
+              <div>
+                <dt data-i18n="about.shatinAward">Youth Merit Award</dt>
+                <dd data-i18n="about.shatinCompetition">Sha Tin Historical Footprints Short Film Competition</dd>
+              </div>
+              <div>
+                <dt data-i18n="about.designAward">Emerging Category Finalist</dt>
+                <dd data-i18n="about.designCompetition">2nd Shenzhen–Hong Kong–Macao Youth Creative Design Competition</dd>
+              </div>
+              <div>
+                <dt data-i18n="about.itAward">Bronze</dt>
+                <dd data-i18n="about.itProgramme">Young IT Ambassador Award</dd>
+              </div>
+            </dl>
+          </details>
 
-          <div>
-            <h3 class="about__label" data-i18n="about.software">Software</h3>
+          <details class="about-fold about-fold--background" name="about-info">
+            <summary class="about__label" data-i18n="about.software">Software</summary>
             <dl class="about__tools">
               <div>
                 <dt data-i18n="about.motion">Video &amp; Motion</dt>
@@ -215,7 +229,7 @@
                 <dd>Unity</dd>
               </div>
             </dl>
-          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -336,6 +350,43 @@
         <h2 class="section__title" id="selectedTitle" data-i18n="work.selected">Selected Work</h2>
       </div>
       <div class="selected-work__list">
+        <article class="work-case" id="king-of-kowloon" aria-labelledby="kowloonTitle" tabindex="-1">
+          <header class="work-case__heading">
+            <p class="work-case__medium" data-i18n="fyp.medium">Final Year Project · In progress</p>
+            <h3 id="kowloonTitle" data-i18n="fyp.title">The King of Kowloon</h3>
+          </header>
+          <figure class="work-case__concept">
+            <img src="assets/images/cases/kowloon-concept.webp" width="1440" height="810" loading="lazy" alt="" />
+            <figcaption data-i18n="fyp.concept">VR street-corner concept · AI-assisted visualisation</figcaption>
+          </figure>
+          <div class="work-case__copy">
+            <p data-i18n="fyp.story">An interactive project about Tsang Tsou Choi’s street calligraphy. Explore a Hong Kong street corner in Unity VR and discover where the original inscriptions appeared through the companion website.</p>
+            <p class="work-case__role"><strong data-i18n="fyp.roleLabel">Project lead · 85%+ contribution</strong><br /><span data-i18n="fyp.role">I led the project from concept to prototype, defining how visitors move through the VR street and interact with Tsang Tsou Choi’s lettering. For the tracing station, I chose the practice characters and designed the brush interaction so that contact starts a stroke and lifting the brush ends it.</span></p>
+            <h4 data-i18n="fyp.vr">VR areas</h4>
+            <ul class="work-case__areas">
+              <li data-i18n="fyp.explore"><strong>Street corner</strong> · Walk around the buildings and under the flyover.</li>
+              <li data-i18n="fyp.trace"><strong>Tracing station</strong> · Touch the board with the brush to write. Lift it to stop.</li>
+              <li data-i18n="fyp.sticker"><strong>Letter pasting</strong> · Arrange characters on a wall or utility box.</li>
+              <li data-i18n="fyp.exhibit"><strong>City memory exhibition</strong> · View archival material about the inscriptions (planned).</li>
+            </ul>
+            <h4 data-i18n="fyp.webLabel">Companion website</h4>
+            <p data-i18n="fyp.webIntro">Kowloon Ink Trails lets visitors locate inscriptions on a map, browse archival photos, arrange characters in the lettering studio, and explore the City Hall utility box in 3D.</p>
+            <a class="portfolio-link" href="https://fyp-delta-cyan.vercel.app/?lang=zh-Hant"><span data-i18n="fyp.website">Explore the FYP website</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="work-case__media">
+            <figure class="work-case__sequence">
+              <video controls playsinline preload="none" width="1280" height="770" poster="assets/images/cases/kowloon-demo-poster.jpg" aria-labelledby="kowloonDemoCaption">
+                <source src="assets/videos/kowloon-demo.mp4" type="video/mp4" />
+              </video>
+              <figcaption id="kowloonDemoCaption" data-i18n="fyp.demo">Unity prototype demo · 1 min. See the brush leave ink on contact and stop when lifted.</figcaption>
+            </figure>
+            <details class="work-case__sequence">
+              <summary data-i18n="fyp.street">View the street environment study</summary>
+              <img src="assets/images/cases/kowloon-street.webp" width="1200" height="1050" loading="lazy" alt="3D · 香港街景" />
+            </details>
+          </div>
+        </article>
+
         <article class="work-case" id="desert-whale" aria-labelledby="whaleTitle" tabindex="-1">
           <div class="work-case__copy">
             <p class="work-case__medium">Image compositing · Photoshop</p>
