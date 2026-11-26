@@ -8,7 +8,6 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
-  if (!reduceMotion && "IntersectionObserver" in window) document.documentElement.classList.add("reveal-ready");
 
   /* ----- Footer year ----- */
   var yearEl = document.getElementById("year");
@@ -180,32 +179,6 @@
     });
     if (menuQuery.addEventListener) menuQuery.addEventListener("change", function () { setMenu(false); });
     setMenu(false);
-  }
-
-  /* ----- Scroll reveal (stagger via data attribute) ----- */
-  var reveals = document.querySelectorAll(".reveal");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach(function (el) { el.classList.add("is-visible"); });
-  } else {
-    reveals.forEach(function (el) {
-      var siblings = Array.prototype.slice.call(el.parentNode.children).filter(function (c) {
-        return c.classList.contains("reveal");
-      });
-      el.style.setProperty("--i", String(siblings.indexOf(el)));
-    });
-
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    );
-    reveals.forEach(function (el) { io.observe(el); });
   }
 
   /* ----- Active nav link highlight ----- */

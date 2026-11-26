@@ -13,6 +13,7 @@
        visitors staring at a blank page until the request timed out. -->
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/styles.css" data-page-node-id="OF1VznCpDB4LE1zM3dMVRJ" />
+  <link rel="stylesheet" href="js/homepage-animation.bundle.css" />
   <link rel="stylesheet" href="css/selected-work.css" />
   <!-- Set the language before first paint so the CJK font stack is right -->
   <script>
@@ -35,9 +36,9 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true" data-page-node-id="ABu6E7vlaXLww81zEDmUbn"></div>
 
   <!-- ===== Navigation ===== -->
-  <header class="nav" id="top" data-page-node-id="9CGsJy8SVQllLQ51JLBDPa">
-    <a class="nav__brand" href="#top" aria-label="Home" data-page-node-id="TSkczJwud2OwL1GLANoSG2">
-      <span class="nav__monogram" data-page-node-id="0YifN8WLnvZVFfVIvFNThR">C</span>
+  <header class="nav" data-page-node-id="9CGsJy8SVQllLQ51JLBDPa">
+    <a class="nav__brand" href="#top" aria-label="Back to top" data-page-node-id="TSkczJwud2OwL1GLANoSG2">
+      <span class="nav__monogram" aria-hidden="true" data-page-node-id="0YifN8WLnvZVFfVIvFNThR">C</span>
       <span class="nav__name" data-page-node-id="OIEFF9BBOw53nWugqDyidg">Chan Chun Shing</span>
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Primary" data-page-node-id="c6MOEwvkWSGftGlWhSKwDI">
@@ -50,6 +51,7 @@
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" class="lang-switch__opt is-active" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" class="lang-switch__opt" data-lang="zh" aria-pressed="false">中</button>
+      <div class="lang-switch__enhancement" id="languageAnimation"></div>
     </div>
     <button type="button" class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" data-page-node-id="A28R5gWbtqI0zykCpu0xEJ">
       <span data-page-node-id="0nFDsXGKledXnOHf6HsnIl"></span><span data-page-node-id="OAOrQUbrS3bAcpNAJFVnaH"></span>
@@ -57,7 +59,7 @@
   </header>
 
   <!-- ===== Hero ===== -->
-  <section class="hero hero--portfolio" data-page-node-id="6NonVAUkAn8MTHHWFeSfG4">
+  <section class="hero hero--portfolio" id="top" data-page-node-id="6NonVAUkAn8MTHHWFeSfG4">
     <!-- ASCII Ripple: monospace liquid surface behind the hero content.
          The 11 attributes marked [cfg] are the component's own configuration,
          copied verbatim. The rest are this site's values: the component
@@ -84,16 +86,17 @@
       data-damping="0.085"
       data-restore="0.005"
       data-drop-radius="26"></canvas>
-    <div class="hero__stage" data-page-node-id="Pzd5A0zpiUI4Zpojw4M1c8">
-      <h1 class="hero__title" data-page-node-id="vgqL737hNgyDCAzTanmvZE">
-        <span class="hero__title-text" data-tilt-3d>
-          <span class="hero__title-light" data-i18n="hero.greeting">Hi, I’m</span>
-          <span class="hero__title-heavy">Jax.</span>
-        </span>
-      </h1>
-      <div class="hero__actions">
-        <a href="#contents" class="btn btn--dark"><span data-i18n="hero.contents">View contents</span><span aria-hidden="true">↓</span></a>
-        <a href="#work" class="portfolio-link"><span data-i18n="work.selected">Selected Work</span><span aria-hidden="true">↘</span></a>
+    <div class="hero__stage" data-page-node-id="Pzd5A0zpiUI4Zpojw4M1c8" data-animated-content><div class="animated-content" style="visibility:visible">
+        <h1 class="hero__title" data-page-node-id="vgqL737hNgyDCAzTanmvZE">
+          <span class="hero__title-text" data-tilt-3d>
+            <span class="hero__title-light" data-i18n="hero.greeting">Hi, I’m</span>
+            <span class="hero__title-heavy">Jax.</span>
+          </span>
+        </h1>
+        <div class="hero__actions">
+          <a href="#contents" class="btn btn--dark"><span data-i18n="hero.contents">View contents</span><span aria-hidden="true">↓</span></a>
+          <a href="#work" class="portfolio-link"><span data-i18n="work.selected">Selected Work</span><span aria-hidden="true">↘</span></a>
+        </div>
       </div>
     </div>
     <div class="hero__marquee" aria-hidden="true" data-page-node-id="RdXqSwCGQXiGHovNeOQAch">
@@ -111,125 +114,136 @@
   <main id="mainContent" tabindex="-1" data-page-node-id="nX6SuvlW1h7NiIAXwr7LEn">
     <section class="section contents" id="contents" aria-labelledby="contentsTitle">
       <div class="contents__layout">
-        <div class="section__head contents__head">
-          <h2 class="section__title" id="contentsTitle" data-i18n="contents.title">Contents</h2>
+        <div class="section__head contents__head" data-animated-content><div class="animated-content" style="visibility:visible">
+            <h2 class="section__title" id="contentsTitle" data-i18n="contents.title">Contents</h2>
+          </div>
         </div>
-        <nav class="contents__nav" aria-labelledby="contentsTitle">
-          <ol class="contents__list">
-            <li class="reveal">
-              <a class="contents__entry" href="#about">
-                <span class="contents__number" aria-hidden="true">01</span>
-                <span data-i18n="contents.about">About me</span>
-                <span class="contents__arrow" aria-hidden="true">↘</span>
-              </a>
-            </li>
-            <li class="reveal">
-              <a class="contents__entry" href="#work">
-                <span class="contents__number" aria-hidden="true">02</span>
-                <span>Portfolio</span>
-                <span class="contents__arrow" aria-hidden="true">↘</span>
-              </a>
-              <ul class="contents__projects">
-                <li><a href="#king-of-kowloon" data-i18n="fyp.title">The King of Kowloon</a></li>
-                <li><a href="#desert-whale">Desert Whale</a></li>
-                <li><a href="#eco-film">Eco</a></li>
-                <li><a href="#rooftops">Rooftops &amp; Moon</a></li>
-                <li><a href="#archive" data-i18n="work.archive">Work Archive</a></li>
-              </ul>
-            </li>
-          </ol>
-        </nav>
+        <div data-animated-content><div class="animated-content" style="visibility:visible">
+            <nav class="contents__nav" aria-labelledby="contentsTitle">
+              <ol class="contents__list">
+                <li>
+                  <a class="contents__entry" href="#about">
+                    <span class="contents__number" aria-hidden="true">01</span>
+                    <span data-i18n="contents.about">About me</span>
+                    <span class="contents__arrow" aria-hidden="true">↘</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="contents__entry" href="#work">
+                    <span class="contents__number" aria-hidden="true">02</span>
+                    <span>Portfolio</span>
+                    <span class="contents__arrow" aria-hidden="true">↘</span>
+                  </a>
+                  <ul class="contents__projects">
+                    <li><a href="#king-of-kowloon" data-i18n="fyp.title">The King of Kowloon</a></li>
+                    <li><a href="#desert-whale">Desert Whale</a></li>
+                    <li><a href="#eco-film">Eco</a></li>
+                    <li><a href="#rooftops">Rooftops &amp; Moon</a></li>
+                    <li><a href="#archive" data-i18n="work.archive">Work Archive</a></li>
+                  </ul>
+                </li>
+              </ol>
+            </nav>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ===== About ===== -->
     <section class="section about-section" id="about" aria-labelledby="aboutName" data-page-node-id="2xv7WNh4cNfBAOYA47eTP0">
       <div class="about" data-page-node-id="NekLB6rQ8u95rac9hOIk3q">
-        <div class="about__identity reveal">
-          <img class="about__portrait" src="assets/images/chan-chun-shing-portrait.webp" alt="" width="337" height="506" loading="lazy" />
-          <h2 class="about__name" id="aboutName"><span lang="zh-Hant">陳俊丞</span> <span lang="en" data-i18n="about.englishName">Chan Chun Shing</span></h2>
-          <a class="about__email" href="mailto:chenjuncheng80@gmail.com">chenjuncheng80@gmail.com</a>
-        </div>
-
-        <div class="about__bio reveal">
-          <p data-i18n="about.bio.first">I’m Jax, a Digital Media student at Hong Kong Design Institute. When I photograph the city, I look for the details I’d usually walk past, like the moon above a tiled roof or the light at the end of an alley.</p>
-          <p data-i18n="about.bio.second">I brought that curiosity into <strong>The King of Kowloon</strong>, my final-year project. I led the design of a virtual street corner where visitors can pick up a brush and trace Tsang Tsou Choi’s lettering. I designed the brush to leave ink on contact, so lifting it ends the stroke as it would on paper.</p>
-          <p data-i18n="about.bio.recognition">I received the <strong>Best Student Film Award</strong> at Independent International Shorts for <em>Grandma’s Smile</em>.</p>
-          <div class="about__actions">
-            <a class="portfolio-link" href="#king-of-kowloon"><span data-i18n="about.viewFyp">View my final-year project</span><span aria-hidden="true">↘</span></a>
-            <a class="portfolio-link" href="#rooftops"><span data-i18n="about.viewPhotos">View my photography</span><span aria-hidden="true">↘</span></a>
+        <div class="about__identity-motion" data-animated-content><div class="animated-content" style="visibility:visible">
+            <div class="about__identity">
+              <img class="about__portrait" src="assets/images/chan-chun-shing-portrait.webp" alt="" width="337" height="506" loading="lazy" />
+              <h2 class="about__name" id="aboutName"><span lang="zh-Hant">陳俊丞</span> <span lang="en" data-i18n="about.englishName">Chan Chun Shing</span></h2>
+              <a class="about__email" href="mailto:chenjuncheng80@gmail.com">chenjuncheng80@gmail.com</a>
+            </div>
           </div>
         </div>
 
-        <div class="about__background reveal">
-          <details class="about-fold about-fold--background" name="about-info">
-            <summary class="about__label" data-i18n="about.education">Education &amp; Experience</summary>
-            <dl class="about__history">
-              <div>
-                <dt>2025 – Present</dt>
-                <dd><span>Hong Kong Design Institute</span><br /><span>Higher Diploma in Digital Media</span></dd>
-              </div>
-              <div>
-                <dt data-i18n="about.march">Mar 2026</dt>
-                <dd>Live Stream Backstage Helper</dd>
-              </div>
-              <div>
-                <dt>2023 – 2025</dt>
-                <dd>School Media Control Crew</dd>
-              </div>
-            </dl>
-          </details>
+        <div class="about__bio" data-animated-content><div class="animated-content" style="visibility:visible">
+            <p data-i18n="about.bio.first">I’m Jax, a Digital Media student at Hong Kong Design Institute. When I photograph the city, I look for the details I’d usually walk past, like the moon above a tiled roof or the light at the end of an alley.</p>
+            <p data-i18n="about.bio.second">I brought that curiosity into <strong>The King of Kowloon</strong>, my final-year project. I led the design of a virtual street corner where visitors can pick up a brush and trace Tsang Tsou Choi’s lettering. I designed the brush to leave ink on contact, so lifting it ends the stroke as it would on paper.</p>
+            <p data-i18n="about.bio.recognition">I received the <strong>Best Student Film Award</strong> at Independent International Shorts for <em>Grandma’s Smile</em>.</p>
+            <div class="about__actions">
+              <a class="portfolio-link" href="#king-of-kowloon"><span data-i18n="about.viewFyp">View my final-year project</span><span aria-hidden="true">↘</span></a>
+              <a class="portfolio-link" href="#rooftops"><span data-i18n="about.viewPhotos">View my photography</span><span aria-hidden="true">↘</span></a>
+            </div>
+          </div>
+        </div>
 
-          <details class="about-fold about-fold--background" name="about-info">
-            <summary class="about__label" data-i18n="about.recognition">Awards &amp; Selections</summary>
-            <p class="about__film" data-i18n="about.grandma">Grandma’s Smile</p>
-            <dl class="about__history">
-              <div>
-                <dt data-i18n="about.realeAward">Certificate of Award</dt>
-                <dd>Reale Film Festival</dd>
-              </div>
-              <div>
-                <dt data-i18n="about.liftOffSelection">Official Selection</dt>
-                <dd>Lift-Off Global Network Sessions · 2023</dd>
-              </div>
-              <div>
-                <dt data-i18n="about.macauFinalist">Finalist, Student Group</dt>
-                <dd data-i18n="about.macauFestival">13th Macau International Micro-Movie Festival · 2023</dd>
-              </div>
-            </dl>
-            <dl class="about__history about__award-list">
-              <div>
-                <dt data-i18n="about.shatinAward">Youth Merit Award</dt>
-                <dd data-i18n="about.shatinCompetition">Sha Tin Historical Footprints Short Film Competition</dd>
-              </div>
-              <div>
-                <dt data-i18n="about.designAward">Emerging Category Finalist</dt>
-                <dd data-i18n="about.designCompetition">2nd Shenzhen–Hong Kong–Macao Youth Creative Design Competition</dd>
-              </div>
-              <div>
-                <dt data-i18n="about.itAward">Bronze</dt>
-                <dd data-i18n="about.itProgramme">Young IT Ambassador Award</dd>
-              </div>
-            </dl>
-          </details>
+        <div class="about__background-motion" data-animated-content><div class="animated-content" style="visibility:visible">
+            <div class="about__background">
+              <details class="about-fold about-fold--background" name="about-info">
+                <summary class="about__label" data-i18n="about.education">Education &amp; Experience</summary>
+                <dl class="about__history">
+                  <div>
+                    <dt>2025 – Present</dt>
+                    <dd><span>Hong Kong Design Institute</span><br /><span>Higher Diploma in Digital Media</span></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="about.march">Mar 2026</dt>
+                    <dd>Live Stream Backstage Helper</dd>
+                  </div>
+                  <div>
+                    <dt>2023 – 2025</dt>
+                    <dd>School Media Control Crew</dd>
+                  </div>
+                </dl>
+              </details>
 
-          <details class="about-fold about-fold--background" name="about-info">
-            <summary class="about__label" data-i18n="about.software">Software</summary>
-            <dl class="about__tools">
-              <div>
-                <dt data-i18n="about.motion">Video &amp; Motion</dt>
-                <dd>Adobe Premiere Pro<br />Adobe After Effects</dd>
-              </div>
-              <div>
-                <dt data-i18n="about.image">Image Editing</dt>
-                <dd>Adobe Photoshop</dd>
-              </div>
-              <div>
-                <dt data-i18n="about.interactive">Interactive Prototyping</dt>
-                <dd>Unity</dd>
-              </div>
-            </dl>
-          </details>
+              <details class="about-fold about-fold--background" name="about-info">
+                <summary class="about__label" data-i18n="about.recognition">Awards &amp; Selections</summary>
+                <p class="about__film" data-i18n="about.grandma">Grandma’s Smile</p>
+                <dl class="about__history">
+                  <div>
+                    <dt data-i18n="about.realeAward">Certificate of Award</dt>
+                    <dd>Reale Film Festival</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="about.liftOffSelection">Official Selection</dt>
+                    <dd>Lift-Off Global Network Sessions · 2023</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="about.macauFinalist">Finalist, Student Group</dt>
+                    <dd data-i18n="about.macauFestival">13th Macau International Micro-Movie Festival · 2023</dd>
+                  </div>
+                </dl>
+                <dl class="about__history about__award-list">
+                  <div>
+                    <dt data-i18n="about.shatinAward">Youth Merit Award</dt>
+                    <dd data-i18n="about.shatinCompetition">Sha Tin Historical Footprints Short Film Competition</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="about.designAward">Emerging Category Finalist</dt>
+                    <dd data-i18n="about.designCompetition">2nd Shenzhen–Hong Kong–Macao Youth Creative Design Competition</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="about.itAward">Bronze</dt>
+                    <dd data-i18n="about.itProgramme">Young IT Ambassador Award</dd>
+                  </div>
+                </dl>
+              </details>
+
+              <details class="about-fold about-fold--background" name="about-info">
+                <summary class="about__label" data-i18n="about.software">Software</summary>
+                <dl class="about__tools">
+                  <div>
+                    <dt data-i18n="about.motion">Video &amp; Motion</dt>
+                    <dd>Adobe Premiere Pro<br />Adobe After Effects</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="about.image">Image Editing</dt>
+                    <dd>Adobe Photoshop</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="about.interactive">Interactive Prototyping</dt>
+                    <dd>Unity</dd>
+                  </div>
+                </dl>
+              </details>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -238,107 +252,113 @@
       <summary><span data-i18n="about.background">Experience, education &amp; skills</span></summary>
       <!-- ===== Experience ===== -->
       <section class="section section--dark" id="experience" data-page-node-id="keuNeGOnClbsJ4FXMyEmEH">
-        <div class="section__head section__head--light" data-page-node-id="thtjg83OzrPBWiADR1rHM9">
-          <h2 class="section__title reveal" data-page-node-id="mZKA1G70fVjfF8wRFzKkMv">Experience</h2>
+        <div class="section__head section__head--light" data-page-node-id="thtjg83OzrPBWiADR1rHM9" data-animated-content><div class="animated-content" style="visibility:visible">
+            <h2 class="section__title" data-page-node-id="mZKA1G70fVjfF8wRFzKkMv">Experience</h2>
+          </div>
         </div>
-        <div class="timeline" data-page-node-id="L4xWZkzKrTwkih7XrJynZb">
-          <article class="timeline__item reveal" data-page-node-id="HZWPip6ETnIJhmDaCX4FpN">
-            <div class="timeline__dot" data-page-node-id="jR1ULLeTUduqYy069GVqRg"></div>
-            <div class="timeline__meta" data-page-node-id="Awo6yggcyPCg1yaDg9sWkC">
-              <span class="timeline__date" data-page-node-id="2GLYq9Utk5rE9ccyTQgZ9V">Mar 2026 · 4 days</span>
-              <span class="timeline__org" data-page-node-id="JpQ7mflrzSENwfcQXc3lXe">Hong Kong Design Institute</span>
-            </div>
-            <div class="timeline__body" data-page-node-id="B8rgS0DwG3Q4dhYW6ctGtd">
-              <h3 class="timeline__role" data-page-node-id="DoNAaCuVTeX9ebp2yB5xWs">Live Stream Backstage Helper</h3>
-              <ul data-page-node-id="bKvLVtB6d2dBpfQYNDihoP">
-                <li data-page-node-id="6YjGzS98SsyEiGTqJpKeUy">Supported the production team during live sessions — scene coordination, timing cues, and real-time troubleshooting of minor technical issues.</li>
-                <li data-page-node-id="vv2KOtTenfsDJRqk8N2yWW">Moderated live chat and relayed key audience questions to the host.</li>
-                <li data-page-node-id="Hr2CqEu4ltVsJbtzkyQyvo">Assisted with post-stream wrap-up: equipment dismantling, data logging, and studio cleanup.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="timeline__item reveal" data-page-node-id="JlDXyQFPYkWNPAjDQVzLmD">
-            <div class="timeline__dot" data-page-node-id="ruuxu7n3cE03KEkabr5oLy"></div>
-            <div class="timeline__meta" data-page-node-id="auy6fw9UcOzjABl9xwwlgG">
-              <span class="timeline__date" data-page-node-id="EsowGvJCViHsRVqySGadBK">2024 – 2025</span>
-              <span class="timeline__org" data-page-node-id="MKgBZbFNhDmkF6ZBH0I8rg">Sushi Express</span>
-            </div>
-            <div class="timeline__body" data-page-node-id="qwF4wyftt7hId6cBPUJRuZ">
-              <h3 class="timeline__role" data-page-node-id="nCFMdGgZZZFKGQrhg2IRtr">Cashier &amp; Service Crew</h3>
-              <ul data-page-node-id="FB4BYGrBBUcz5mJubzxzt8">
-                <li data-page-node-id="tIsmOZyvXg0bszvT7lar3T">Handled daily transactions accurately and assisted customers at the counter.</li>
-                <li data-page-node-id="sunBx23E1rgOrfKTITjyZf">Delivered quality front-of-house service — order taking and dining-area management.</li>
-                <li data-page-node-id="d4xAeQFfB89hvr3qGfQm9l">Kept a clean, organised workspace to support smooth daily operations.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="timeline__item reveal" data-page-node-id="OgDJjKhAYzbuJ96wQ6Z6qh">
-            <div class="timeline__dot" data-page-node-id="6AA7cRVepr1gUGNcAEBu9f"></div>
-            <div class="timeline__meta" data-page-node-id="geUIUCEQeprPnanACixIx6">
-              <span class="timeline__date" data-page-node-id="SxcwI3YRQ5cAMBbfPhujlk">2023 – 2025</span>
-              <span class="timeline__org" data-page-node-id="ZMaVDB8woa2LgCmq4C6DQu">Toi Shan Associate College</span>
-            </div>
-            <div class="timeline__body" data-page-node-id="hCRZavCKmtxVlHXpqCmFRL">
-              <h3 class="timeline__role" data-page-node-id="obIjujuCT88GNg02gzh7Ca">School Media Control Crew</h3>
-              <ul data-page-node-id="6ObTvurnp7CoRnaCqinWdH">
-                <li data-page-node-id="m3u4qU8VKPKyC4NyD5BWFF">Ran the stage backstage for school events — operating lighting, sound, and video projection.</li>
-                <li data-page-node-id="UuIrLRIhJFEMtKG6ht9pNy">Provided real-time audio-visual support during performances, handling cues and transitions.</li>
-                <li data-page-node-id="Y4DcTE01IRC2o5SQ9t6hRt">Set up, tested, and packed down AV equipment before and after each event.</li>
-              </ul>
-            </div>
-          </article>
+        <div data-animated-content><div class="timeline animated-content" style="visibility:visible" data-page-node-id="L4xWZkzKrTwkih7XrJynZb">
+            <article class="timeline__item" data-page-node-id="HZWPip6ETnIJhmDaCX4FpN">
+              <div class="timeline__dot" data-page-node-id="jR1ULLeTUduqYy069GVqRg"></div>
+              <div class="timeline__meta" data-page-node-id="Awo6yggcyPCg1yaDg9sWkC">
+                <span class="timeline__date" data-page-node-id="2GLYq9Utk5rE9ccyTQgZ9V">Mar 2026 · 4 days</span>
+                <span class="timeline__org" data-page-node-id="JpQ7mflrzSENwfcQXc3lXe">Hong Kong Design Institute</span>
+              </div>
+              <div class="timeline__body" data-page-node-id="B8rgS0DwG3Q4dhYW6ctGtd">
+                <h3 class="timeline__role" data-page-node-id="DoNAaCuVTeX9ebp2yB5xWs">Live Stream Backstage Helper</h3>
+                <ul data-page-node-id="bKvLVtB6d2dBpfQYNDihoP">
+                  <li data-page-node-id="6YjGzS98SsyEiGTqJpKeUy">Supported the production team during live sessions — scene coordination, timing cues, and real-time troubleshooting of minor technical issues.</li>
+                  <li data-page-node-id="vv2KOtTenfsDJRqk8N2yWW">Moderated live chat and relayed key audience questions to the host.</li>
+                  <li data-page-node-id="Hr2CqEu4ltVsJbtzkyQyvo">Assisted with post-stream wrap-up: equipment dismantling, data logging, and studio cleanup.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="timeline__item" data-page-node-id="JlDXyQFPYkWNPAjDQVzLmD">
+              <div class="timeline__dot" data-page-node-id="ruuxu7n3cE03KEkabr5oLy"></div>
+              <div class="timeline__meta" data-page-node-id="auy6fw9UcOzjABl9xwwlgG">
+                <span class="timeline__date" data-page-node-id="EsowGvJCViHsRVqySGadBK">2024 – 2025</span>
+                <span class="timeline__org" data-page-node-id="MKgBZbFNhDmkF6ZBH0I8rg">Sushi Express</span>
+              </div>
+              <div class="timeline__body" data-page-node-id="qwF4wyftt7hId6cBPUJRuZ">
+                <h3 class="timeline__role" data-page-node-id="nCFMdGgZZZFKGQrhg2IRtr">Cashier &amp; Service Crew</h3>
+                <ul data-page-node-id="FB4BYGrBBUcz5mJubzxzt8">
+                  <li data-page-node-id="tIsmOZyvXg0bszvT7lar3T">Handled daily transactions accurately and assisted customers at the counter.</li>
+                  <li data-page-node-id="sunBx23E1rgOrfKTITjyZf">Delivered quality front-of-house service — order taking and dining-area management.</li>
+                  <li data-page-node-id="d4xAeQFfB89hvr3qGfQm9l">Kept a clean, organised workspace to support smooth daily operations.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="timeline__item" data-page-node-id="OgDJjKhAYzbuJ96wQ6Z6qh">
+              <div class="timeline__dot" data-page-node-id="6AA7cRVepr1gUGNcAEBu9f"></div>
+              <div class="timeline__meta" data-page-node-id="geUIUCEQeprPnanACixIx6">
+                <span class="timeline__date" data-page-node-id="SxcwI3YRQ5cAMBbfPhujlk">2023 – 2025</span>
+                <span class="timeline__org" data-page-node-id="ZMaVDB8woa2LgCmq4C6DQu">Toi Shan Associate College</span>
+              </div>
+              <div class="timeline__body" data-page-node-id="hCRZavCKmtxVlHXpqCmFRL">
+                <h3 class="timeline__role" data-page-node-id="obIjujuCT88GNg02gzh7Ca">School Media Control Crew</h3>
+                <ul data-page-node-id="6ObTvurnp7CoRnaCqinWdH">
+                  <li data-page-node-id="m3u4qU8VKPKyC4NyD5BWFF">Ran the stage backstage for school events — operating lighting, sound, and video projection.</li>
+                  <li data-page-node-id="UuIrLRIhJFEMtKG6ht9pNy">Provided real-time audio-visual support during performances, handling cues and transitions.</li>
+                  <li data-page-node-id="Y4DcTE01IRC2o5SQ9t6hRt">Set up, tested, and packed down AV equipment before and after each event.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
       <!-- ===== Education ===== -->
       <section class="section" id="education" data-page-node-id="NaEba7vGRvqyyluOhgYHfA">
-        <div class="section__head" data-page-node-id="aqj6XeCQGItMbtflpgksVF">
-          <h2 class="section__title reveal" data-page-node-id="bWJgFoNUeWbwnoRtV5luiD">Education</h2>
+        <div class="section__head" data-page-node-id="aqj6XeCQGItMbtflpgksVF" data-animated-content><div class="animated-content" style="visibility:visible">
+            <h2 class="section__title" data-page-node-id="bWJgFoNUeWbwnoRtV5luiD">Education</h2>
+          </div>
         </div>
-        <div class="edu" data-page-node-id="GP2MLMaue8eryTWCSgbsYW">
-          <article class="edu__card reveal" data-page-node-id="BSCiUFeCTLlqiSz3pCC3fL">
-            <span class="edu__date" data-page-node-id="QOLQdH7tFxu7NHavBHSOqw">2025 – Present</span>
-            <h3 class="edu__title" data-page-node-id="xMSDXWhMuWfDDSKAB6KsPb">Higher Diploma in Digital Media</h3>
-            <p class="edu__org" data-page-node-id="bUZUshIOQBrozCUISBDaHG">Hong Kong Design Institute (HKDI)</p>
-          </article>
-          <article class="edu__card reveal" data-page-node-id="tUYVFIwFvz7FN8S8BV9LiR">
-            <span class="edu__date" data-page-node-id="bHt7bHjfIp5r9WIFW6RZLe">2019 – 2025</span>
-            <h3 class="edu__title" data-page-node-id="eLJbe5w8rrcVIrD7hIo3iR">Secondary School</h3>
-            <p class="edu__org" data-page-node-id="LB8QjmGmimen9UlCumEkmz">Toi Shan Associate College</p>
-          </article>
+        <div data-animated-content><div class="edu animated-content" style="visibility:visible" data-page-node-id="GP2MLMaue8eryTWCSgbsYW">
+            <article class="edu__card" data-page-node-id="BSCiUFeCTLlqiSz3pCC3fL">
+              <span class="edu__date" data-page-node-id="QOLQdH7tFxu7NHavBHSOqw">2025 – Present</span>
+              <h3 class="edu__title" data-page-node-id="xMSDXWhMuWfDDSKAB6KsPb">Higher Diploma in Digital Media</h3>
+              <p class="edu__org" data-page-node-id="bUZUshIOQBrozCUISBDaHG">Hong Kong Design Institute (HKDI)</p>
+            </article>
+            <article class="edu__card" data-page-node-id="tUYVFIwFvz7FN8S8BV9LiR">
+              <span class="edu__date" data-page-node-id="bHt7bHjfIp5r9WIFW6RZLe">2019 – 2025</span>
+              <h3 class="edu__title" data-page-node-id="eLJbe5w8rrcVIrD7hIo3iR">Secondary School</h3>
+              <p class="edu__org" data-page-node-id="LB8QjmGmimen9UlCumEkmz">Toi Shan Associate College</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <!-- ===== Skills ===== -->
       <section class="section" id="skills" data-page-node-id="YArEWRWAQBj4aRYhqnMSdM">
-        <div class="section__head" data-page-node-id="YUnHeCsA9FIjgTLFfB1A4P">
-          <h2 class="section__title reveal" data-page-node-id="tq0PFZMFtPqMz6xvxgGo3G">Skills &amp; Languages</h2>
+        <div class="section__head" data-page-node-id="YUnHeCsA9FIjgTLFfB1A4P" data-animated-content><div class="animated-content" style="visibility:visible">
+            <h2 class="section__title" data-page-node-id="tq0PFZMFtPqMz6xvxgGo3G">Skills &amp; Languages</h2>
+          </div>
         </div>
-        <div class="skills" data-page-node-id="P6hGqHFh8DBV8SAMHCHvgR">
-          <div class="skills__col reveal" data-page-node-id="Pb4Jp2Al8rXy5H7pOGc924">
-            <h3 class="skills__heading" data-page-node-id="UJEibm4wlJVe0KKnrrb56N">Tools</h3>
-            <ul class="bars" data-page-node-id="YVoosoxBCAsCFMeOBXH4DL">
-              <li class="bar" data-page-node-id="HeJOUu0b0dKzACUL2BRTRM"><span class="bar__label" data-page-node-id="nG7J62pd9u1blKRaN63nWs">Adobe Suite — Photoshop, Premiere Pro, After Effects</span><span class="bar__track" data-page-node-id="COSzhBca8cFknaTATpQ3Gm"><span class="bar__fill" style="--w:90%" data-page-node-id="ezGTttIDG5IuCo5AS738nC"></span></span></li>
-              <li class="bar" data-page-node-id="TU0aiSTCegzkBAFzQdaL69"><span class="bar__label" data-page-node-id="t2R1iPzHdWKDSjUwkBE210">Microsoft Office — Word, Excel, PowerPoint</span><span class="bar__track" data-page-node-id="9MfJGUlgJZFps2q6zkn7b3"><span class="bar__fill" style="--w:85%" data-page-node-id="iGCvfDkqc7vlxbB17JtuLe"></span></span></li>
-              <li class="bar" data-page-node-id="8KlDvvClnxVXTnBk3RdFDq"><span class="bar__label" data-page-node-id="uXxvM3i9FC0e07YfGkvGr7">Unity</span><span class="bar__track" data-page-node-id="FYomKVzn8s27FqIGrSciCU"><span class="bar__fill" style="--w:70%" data-page-node-id="zADhCLY8sGHgCRJf1J4lwl"></span></span></li>
-            </ul>
-          </div>
-          <div class="skills__col reveal" data-page-node-id="1jqNkE0kjEWL2KhfCHiJfM">
-            <h3 class="skills__heading" data-page-node-id="JfHi6gfAhgjxABB3t8XlHp">Languages</h3>
-            <ul class="langs" data-page-node-id="DsW77Cljc8SXnvzuaLAcHF">
-              <li class="lang" data-page-node-id="vbwRdpcGyjtjnwyRtnQr6D"><span class="lang__name" data-page-node-id="WtWb1n6HUJUdNTLisfkbqR">Mandarin</span><span class="lang__level" data-page-node-id="8XbqKZyGgEShZCUIdFEqUu">Native</span><span class="lang__dots" data-page-node-id="Bx8oooUUmzaIC9WfWjaxat"><i class="on" data-page-node-id="X7b03zMz6gjJ5n0JavrAIN"></i><i class="on" data-page-node-id="zB42yxePV7e0Wx1aGtGT6i"></i><i class="on" data-page-node-id="b8EdccB0Zxv2rQeseJz80y"></i><i class="on" data-page-node-id="YWPtsz5oxY9Ck8UjiTZGxH"></i><i class="on" data-page-node-id="heeRpdBCM1qdbVAlnkJMfI"></i></span></li>
-              <li class="lang" data-page-node-id="SAk4An4WVDL62EBDW3CYjm"><span class="lang__name" data-page-node-id="09JPU9mM038nO2QYaO94gr">Cantonese</span><span class="lang__level" data-page-node-id="LOwIXTuWANAubnTdwlcyYD">Fluent</span><span class="lang__dots" data-page-node-id="n2GmRde05Q0BoO2rfsbHmy"><i class="on" data-page-node-id="sHE2mcqOn0Y4UhJ7wZoJ7R"></i><i class="on" data-page-node-id="bgWIFWMJJkg6JT5D1UfE5h"></i><i class="on" data-page-node-id="wHsMoxPgV9hyfPEmJ56LD5"></i><i class="on" data-page-node-id="av0bNPOXp4r3htjpB4Jsca"></i><i data-page-node-id="2BN8UPP7lNHCXLrLL9CW3z"></i></span></li>
-              <li class="lang" data-page-node-id="BkPxAasjkPJfjpP7QU7u5w"><span class="lang__name" data-page-node-id="xZ7ytpWtMfppvmKkMwvh41">English</span><span class="lang__level" data-page-node-id="riLBSCNYywBtYDq5P8B2x5">Conversational</span><span class="lang__dots" data-page-node-id="yldMVpgblu9T4BlFHNfJjt"><i class="on" data-page-node-id="ulBFkLpEBTLXB0y3kQJjzL"></i><i class="on" data-page-node-id="x7PTUEFLmw6j9uJDFDBVzx"></i><i class="on" data-page-node-id="vLCMPYrrIdacnCIGqBKZCe"></i><i data-page-node-id="WZJlIWxH5ZVWB2bD7jKSCr"></i><i data-page-node-id="L1xadqg4C8iMpsJLeW54Ys"></i></span></li>
-            </ul>
-          </div>
-          <div class="skills__col reveal" data-page-node-id="NchKk4hI8tlcDIQHrnisFd">
-            <h3 class="skills__heading" data-page-node-id="vvBVFTBR7Y8iu8TvahkvTg">Interests</h3>
-            <div class="tags" data-page-node-id="FvKVmA9THvADcb0ajKbTsH">
-              <span class="tag" data-page-node-id="fVxfLWecETTSYA7jILvXzF">Photography</span>
-              <span class="tag" data-page-node-id="4RhqPH5uLFGrT9BJJQqA9Z">Street Documentary</span>
-              <span class="tag" data-page-node-id="p5nZEmhOF8DLnD0PGld81X">Gaming</span>
-              <span class="tag" data-page-node-id="1viZvMA9iZ7DOzooafhN2K">Motion Design</span>
-              <span class="tag" data-page-node-id="GAeaXkWdlh9a4A9NtAyxsE">Film</span>
+        <div data-animated-content><div class="skills animated-content" style="visibility:visible" data-page-node-id="P6hGqHFh8DBV8SAMHCHvgR">
+            <div class="skills__col" data-page-node-id="Pb4Jp2Al8rXy5H7pOGc924">
+              <h3 class="skills__heading" data-page-node-id="UJEibm4wlJVe0KKnrrb56N">Tools</h3>
+              <ul class="bars" data-page-node-id="YVoosoxBCAsCFMeOBXH4DL">
+                <li class="bar" data-page-node-id="HeJOUu0b0dKzACUL2BRTRM"><span class="bar__label" data-page-node-id="nG7J62pd9u1blKRaN63nWs">Adobe Suite — Photoshop, Premiere Pro, After Effects</span><span class="bar__track" data-page-node-id="COSzhBca8cFknaTATpQ3Gm"><span class="bar__fill" style="--w:90%" data-page-node-id="ezGTttIDG5IuCo5AS738nC"></span></span></li>
+                <li class="bar" data-page-node-id="TU0aiSTCegzkBAFzQdaL69"><span class="bar__label" data-page-node-id="t2R1iPzHdWKDSjUwkBE210">Microsoft Office — Word, Excel, PowerPoint</span><span class="bar__track" data-page-node-id="9MfJGUlgJZFps2q6zkn7b3"><span class="bar__fill" style="--w:85%" data-page-node-id="iGCvfDkqc7vlxbB17JtuLe"></span></span></li>
+                <li class="bar" data-page-node-id="8KlDvvClnxVXTnBk3RdFDq"><span class="bar__label" data-page-node-id="uXxvM3i9FC0e07YfGkvGr7">Unity</span><span class="bar__track" data-page-node-id="FYomKVzn8s27FqIGrSciCU"><span class="bar__fill" style="--w:70%" data-page-node-id="zADhCLY8sGHgCRJf1J4lwl"></span></span></li>
+              </ul>
+            </div>
+            <div class="skills__col" data-page-node-id="1jqNkE0kjEWL2KhfCHiJfM">
+              <h3 class="skills__heading" data-page-node-id="JfHi6gfAhgjxABB3t8XlHp">Languages</h3>
+              <ul class="langs" data-page-node-id="DsW77Cljc8SXnvzuaLAcHF">
+                <li class="lang" data-page-node-id="vbwRdpcGyjtjnwyRtnQr6D"><span class="lang__name" data-page-node-id="WtWb1n6HUJUdNTLisfkbqR">Mandarin</span><span class="lang__level" data-page-node-id="8XbqKZyGgEShZCUIdFEqUu">Native</span><span class="lang__dots" data-page-node-id="Bx8oooUUmzaIC9WfWjaxat"><i class="on" data-page-node-id="X7b03zMz6gjJ5n0JavrAIN"></i><i class="on" data-page-node-id="zB42yxePV7e0Wx1aGtGT6i"></i><i class="on" data-page-node-id="b8EdccB0Zxv2rQeseJz80y"></i><i class="on" data-page-node-id="YWPtsz5oxY9Ck8UjiTZGxH"></i><i class="on" data-page-node-id="heeRpdBCM1qdbVAlnkJMfI"></i></span></li>
+                <li class="lang" data-page-node-id="SAk4An4WVDL62EBDW3CYjm"><span class="lang__name" data-page-node-id="09JPU9mM038nO2QYaO94gr">Cantonese</span><span class="lang__level" data-page-node-id="LOwIXTuWANAubnTdwlcyYD">Fluent</span><span class="lang__dots" data-page-node-id="n2GmRde05Q0BoO2rfsbHmy"><i class="on" data-page-node-id="sHE2mcqOn0Y4UhJ7wZoJ7R"></i><i class="on" data-page-node-id="bgWIFWMJJkg6JT5D1UfE5h"></i><i class="on" data-page-node-id="wHsMoxPgV9hyfPEmJ56LD5"></i><i class="on" data-page-node-id="av0bNPOXp4r3htjpB4Jsca"></i><i data-page-node-id="2BN8UPP7lNHCXLrLL9CW3z"></i></span></li>
+                <li class="lang" data-page-node-id="BkPxAasjkPJfjpP7QU7u5w"><span class="lang__name" data-page-node-id="xZ7ytpWtMfppvmKkMwvh41">English</span><span class="lang__level" data-page-node-id="riLBSCNYywBtYDq5P8B2x5">Conversational</span><span class="lang__dots" data-page-node-id="yldMVpgblu9T4BlFHNfJjt"><i class="on" data-page-node-id="ulBFkLpEBTLXB0y3kQJjzL"></i><i class="on" data-page-node-id="x7PTUEFLmw6j9uJDFDBVzx"></i><i class="on" data-page-node-id="vLCMPYrrIdacnCIGqBKZCe"></i><i data-page-node-id="WZJlIWxH5ZVWB2bD7jKSCr"></i><i data-page-node-id="L1xadqg4C8iMpsJLeW54Ys"></i></span></li>
+              </ul>
+            </div>
+            <div class="skills__col" data-page-node-id="NchKk4hI8tlcDIQHrnisFd">
+              <h3 class="skills__heading" data-page-node-id="vvBVFTBR7Y8iu8TvahkvTg">Interests</h3>
+              <div class="tags" data-page-node-id="FvKVmA9THvADcb0ajKbTsH">
+                <span class="tag" data-page-node-id="fVxfLWecETTSYA7jILvXzF">Photography</span>
+                <span class="tag" data-page-node-id="4RhqPH5uLFGrT9BJJQqA9Z">Street Documentary</span>
+                <span class="tag" data-page-node-id="p5nZEmhOF8DLnD0PGld81X">Gaming</span>
+                <span class="tag" data-page-node-id="1viZvMA9iZ7DOzooafhN2K">Motion Design</span>
+                <span class="tag" data-page-node-id="GAeaXkWdlh9a4A9NtAyxsE">Film</span>
+              </div>
             </div>
           </div>
         </div>
@@ -346,145 +366,174 @@
     </details>
 
     <section class="section selected-work" id="work" aria-labelledby="selectedTitle">
-      <div class="section__head">
-        <h2 class="section__title" id="selectedTitle" data-i18n="work.selected">Selected Work</h2>
+      <div class="section__head" data-animated-content><div class="animated-content" style="visibility:visible">
+          <h2 class="section__title" id="selectedTitle" data-i18n="work.selected">Selected Work</h2>
+        </div>
       </div>
       <div class="selected-work__list">
         <article class="work-case" id="king-of-kowloon" aria-labelledby="kowloonTitle" tabindex="-1">
-          <header class="work-case__heading">
-            <p class="work-case__medium" data-i18n="fyp.medium">Final Year Project · In progress</p>
-            <h3 id="kowloonTitle" data-i18n="fyp.title">The King of Kowloon</h3>
-          </header>
-          <figure class="work-case__concept">
-            <img src="assets/images/cases/kowloon-concept.webp" width="1440" height="810" loading="lazy" alt="" />
-            <figcaption data-i18n="fyp.concept">VR street-corner concept · AI-assisted visualisation</figcaption>
-          </figure>
-          <div class="work-case__copy">
-            <p data-i18n="fyp.story">An interactive project about Tsang Tsou Choi’s street calligraphy. Explore a Hong Kong street corner in Unity VR and discover where the original inscriptions appeared through the companion website.</p>
-            <p class="work-case__role"><strong data-i18n="fyp.roleLabel">Project lead · 85%+ contribution</strong><br /><span data-i18n="fyp.role">I led the project from concept to prototype, defining how visitors move through the VR street and interact with Tsang Tsou Choi’s lettering. For the tracing station, I chose the practice characters and designed the brush interaction so that contact starts a stroke and lifting the brush ends it.</span></p>
-            <h4 data-i18n="fyp.vr">VR areas</h4>
-            <ul class="work-case__areas">
-              <li data-i18n="fyp.explore"><strong>Street corner</strong> · Walk around the buildings and under the flyover.</li>
-              <li data-i18n="fyp.trace"><strong>Tracing station</strong> · Touch the board with the brush to write. Lift it to stop.</li>
-              <li data-i18n="fyp.sticker"><strong>Letter pasting</strong> · Arrange characters on a wall or utility box.</li>
-              <li data-i18n="fyp.exhibit"><strong>City memory exhibition</strong> · View archival material about the inscriptions (planned).</li>
-            </ul>
-            <h4 data-i18n="fyp.webLabel">Companion website</h4>
-            <p data-i18n="fyp.webIntro">Kowloon Ink Trails lets visitors locate inscriptions on a map, browse archival photos, arrange characters in the lettering studio, and explore the City Hall utility box in 3D.</p>
-            <a class="portfolio-link" href="https://fyp-delta-cyan.vercel.app/?lang=zh-Hant"><span data-i18n="fyp.website">Explore the FYP website</span><span aria-hidden="true">↗</span></a>
+          <header class="work-case__heading" data-animated-content><div class="animated-content" style="visibility:visible"><p class="work-case__medium" data-i18n="fyp.medium">Final Year Project · In progress</p><h3 id="kowloonTitle" data-i18n="fyp.title">The King of Kowloon</h3></div></header>
+          <div class="work-case__concept-motion" data-animated-content><div class="animated-content" style="visibility:visible">
+              <figure class="work-case__concept">
+                <img src="assets/images/cases/kowloon-concept.webp" width="1440" height="810" loading="lazy" alt="" />
+                <figcaption data-i18n="fyp.concept">VR street-corner concept · AI-assisted visualisation</figcaption>
+              </figure>
+            </div>
           </div>
-          <div class="work-case__media">
-            <figure class="work-case__sequence">
-              <video controls playsinline preload="none" width="1280" height="770" poster="assets/images/cases/kowloon-demo-poster.jpg" aria-labelledby="kowloonDemoCaption">
-                <source src="assets/videos/kowloon-demo.mp4" type="video/mp4" />
-              </video>
-              <figcaption id="kowloonDemoCaption" data-i18n="fyp.demo">Unity prototype demo · 1 min. See the brush leave ink on contact and stop when lifted.</figcaption>
-            </figure>
-            <details class="work-case__sequence">
-              <summary data-i18n="fyp.street">View the street environment study</summary>
-              <img src="assets/images/cases/kowloon-street.webp" width="1200" height="1050" loading="lazy" alt="3D · 香港街景" />
-            </details>
+          <div class="work-case__copy" data-animated-content><div class="animated-content" style="visibility:visible">
+              <p data-i18n="fyp.story">An interactive project about Tsang Tsou Choi’s street calligraphy. Explore a Hong Kong street corner in Unity VR and discover where the original inscriptions appeared through the companion website.</p>
+              <p class="work-case__role"><strong data-i18n="fyp.roleLabel">Project lead · 85%+ contribution</strong><br /><span data-i18n="fyp.role">I led the project from concept to prototype, defining how visitors move through the VR street and interact with Tsang Tsou Choi’s lettering. For the tracing station, I chose the practice characters and designed the brush interaction so that contact starts a stroke and lifting the brush ends it.</span></p>
+              <h4 data-i18n="fyp.vr">VR areas</h4>
+              <ul class="work-case__areas">
+                <li data-i18n="fyp.explore"><strong>Street corner</strong> · Walk around the buildings and under the flyover.</li>
+                <li data-i18n="fyp.trace"><strong>Tracing station</strong> · Touch the board with the brush to write. Lift it to stop.</li>
+                <li data-i18n="fyp.sticker"><strong>Letter pasting</strong> · Arrange characters on a wall or utility box.</li>
+                <li data-i18n="fyp.exhibit"><strong>City memory exhibition</strong> · View archival material about the inscriptions (planned).</li>
+              </ul>
+              <h4 data-i18n="fyp.webLabel">Companion website</h4>
+              <p data-i18n="fyp.webIntro">Kowloon Ink Trails lets visitors locate inscriptions on a map, browse archival photos, arrange characters in the lettering studio, and explore the City Hall utility box in 3D.</p>
+              <a class="portfolio-link" href="https://fyp-delta-cyan.vercel.app/?lang=zh-Hant"><span data-i18n="fyp.website">Explore the FYP website</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div data-animated-content><div class="animated-content" style="visibility:visible">
+              <div class="work-case__media">
+                <figure class="work-case__sequence">
+                  <video controls playsinline preload="none" width="1280" height="770" poster="assets/images/cases/kowloon-demo-poster.jpg" aria-labelledby="kowloonDemoCaption">
+                    <source src="assets/videos/kowloon-demo.mp4" type="video/mp4" />
+                  </video>
+                  <figcaption id="kowloonDemoCaption" data-i18n="fyp.demo">Unity prototype demo · 1 min. See the brush leave ink on contact and stop when lifted.</figcaption>
+                </figure>
+                <details class="work-case__sequence">
+                  <summary data-i18n="fyp.street">View the street environment study</summary>
+                  <img src="assets/images/cases/kowloon-street.webp" width="1200" height="1050" loading="lazy" alt="3D · 香港街景" />
+                </details>
+              </div>
+            </div>
           </div>
         </article>
 
         <article class="work-case" id="desert-whale" aria-labelledby="whaleTitle" tabindex="-1">
-          <div class="work-case__copy">
-            <p class="work-case__medium">Image compositing · Photoshop</p>
-            <h3 id="whaleTitle">Desert Whale</h3>
-            <p>A whale breaches through sand in a surreal composite. The plume crosses the whale’s outline and meets the ground, tying the animal to the landscape.</p>
-            <a class="portfolio-link" href="assets/images/retouch/desert-whale.jpg"><span>View full image</span><span aria-hidden="true">↗</span></a>
+          <div class="work-case__copy" data-animated-content><div class="animated-content" style="visibility:visible">
+              <p class="work-case__medium">Image compositing · Photoshop</p>
+              <h3 id="whaleTitle">Desert Whale</h3>
+              <p>A whale breaches through sand in a surreal composite. The plume crosses the whale’s outline and meets the ground, tying the animal to the landscape.</p>
+              <a class="portfolio-link" href="assets/images/retouch/desert-whale.jpg"><span>View full image</span><span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <figure class="work-case__media reveal">
-            <img src="assets/images/retouch/desert-whale.jpg" alt="The desert composite, with a whale surrounded by a rising plume of sand" width="612" height="408" loading="lazy" />
-          </figure>
+          <div data-animated-content><div class="animated-content" style="visibility:visible">
+              <figure class="work-case__media">
+                <img src="assets/images/retouch/desert-whale.jpg" alt="The desert composite, with a whale surrounded by a rising plume of sand" width="612" height="408" loading="lazy" />
+              </figure>
+            </div>
+          </div>
         </article>
 
         <article class="work-case" id="eco-film" aria-labelledby="ecoTitle" tabindex="-1">
-          <div class="work-case__copy">
-            <p class="work-case__medium">Motion design · After Effects</p>
-            <h3 id="ecoTitle">Eco</h3>
-            <p>A short animation about water pollution. The film moves from factory outfalls to a lone fish, then ends at the water’s edge with a call to protect it.</p>
+          <div class="work-case__copy" data-animated-content><div class="animated-content" style="visibility:visible">
+              <p class="work-case__medium">Motion design · After Effects</p>
+              <h3 id="ecoTitle">Eco</h3>
+              <p>A short animation about water pollution. The film moves from factory outfalls to a lone fish, then ends at the water’s edge with a call to protect it.</p>
+            </div>
           </div>
-          <div class="work-case__media">
-            <video controls playsinline preload="none" width="1280" height="720" poster="assets/images/motion-02-poster.jpg" aria-labelledby="ecoTitle">
-              <source src="assets/videos/motion-02.mp4" type="video/mp4" />
-            </video>
-            <a class="portfolio-link" href="assets/videos/motion-02.mp4"><span>Open video file</span><span aria-hidden="true">↗</span></a>
-            <figure class="work-case__sequence">
-              <figcaption>Frames from the finished film</figcaption>
-              <div class="work-case__frames">
-                <img src="assets/images/cases/eco-24.webp" width="640" height="360" alt="00:24. Factory outfalls release waste into the water." loading="lazy" />
-                <img src="assets/images/cases/eco-39.webp" width="640" height="360" alt="00:39. A lone fish floats above the seabed." loading="lazy" />
-                <img src="assets/images/cases/eco-55.webp" width="640" height="360" alt="00:55. A person stands at the water’s edge." loading="lazy" />
+          <div data-animated-content><div class="animated-content" style="visibility:visible">
+              <div class="work-case__media">
+                <video controls playsinline preload="none" width="1280" height="720" poster="assets/images/motion-02-poster.jpg" aria-labelledby="ecoTitle">
+                  <source src="assets/videos/motion-02.mp4" type="video/mp4" />
+                </video>
+                <a class="portfolio-link" href="assets/videos/motion-02.mp4"><span>Open video file</span><span aria-hidden="true">↗</span></a>
+                <figure class="work-case__sequence">
+                  <figcaption>Frames from the finished film</figcaption>
+                  <div class="work-case__frames">
+                    <img src="assets/images/cases/eco-24.webp" width="640" height="360" alt="00:24. Factory outfalls release waste into the water." loading="lazy" />
+                    <img src="assets/images/cases/eco-39.webp" width="640" height="360" alt="00:39. A lone fish floats above the seabed." loading="lazy" />
+                    <img src="assets/images/cases/eco-55.webp" width="640" height="360" alt="00:55. A person stands at the water’s edge." loading="lazy" />
+                  </div>
+                </figure>
               </div>
-            </figure>
+            </div>
           </div>
         </article>
 
         <article class="work-case" id="rooftops" aria-labelledby="photoTitle" tabindex="-1">
-          <div class="work-case__copy">
-            <p class="work-case__medium">Photography · 2024</p>
-            <h3 id="photoTitle">Rooftops &amp; Moon</h3>
-            <p>Two photographs pair the moon with very different rooflines. A symmetrical tiled ridge anchors the first frame. In the second, a diagonal roof cuts across the sky. Both rooflines extend beyond their white borders.</p>
+          <div class="work-case__copy" data-animated-content><div class="animated-content" style="visibility:visible">
+              <p class="work-case__medium">Photography · 2024</p>
+              <h3 id="photoTitle">Rooftops &amp; Moon</h3>
+              <p>Two photographs pair the moon with very different rooflines. A symmetrical tiled ridge anchors the first frame. In the second, a diagonal roof cuts across the sky. Both rooflines extend beyond their white borders.</p>
+            </div>
           </div>
-          <figure class="work-case__media work-case__diptych reveal">
-            <a href="assets/images/retouch/photo-02.jpg"><img src="assets/images/retouch/photo-02.jpg" width="1173" height="1600" alt="View full photograph of a tiled roof and a small moon against a blue sky" loading="lazy" /></a>
-            <a href="assets/images/retouch/photo-03.jpg"><img src="assets/images/retouch/photo-03.jpg" width="1200" height="1600" alt="View full photograph of an angled rooftop and a yellow moon against a grey sky" loading="lazy" /></a>
-          </figure>
+          <div data-animated-content><div class="animated-content" style="visibility:visible">
+              <figure class="work-case__media work-case__diptych">
+                <a href="assets/images/retouch/photo-02.jpg"><img src="assets/images/retouch/photo-02.jpg" width="1173" height="1600" alt="View full photograph of a tiled roof and a small moon against a blue sky" loading="lazy" /></a>
+                <a href="assets/images/retouch/photo-03.jpg"><img src="assets/images/retouch/photo-03.jpg" width="1200" height="1600" alt="View full photograph of an angled rooftop and a yellow moon against a grey sky" loading="lazy" /></a>
+              </figure>
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
     <!-- ===== Archive ===== -->
     <section class="section" id="archive" data-nav-section="work" data-page-node-id="TyFncUpNgTfHFdEJDbaak5">
-      <div class="section__head" data-page-node-id="FaqESrV92ZMbFeW7sVOYkf">
-        <h2 class="section__title reveal" data-page-node-id="FGADRSCDVe9pCWIM72LBcX" data-i18n="work.archive">Work Archive</h2>
+      <div class="section__head" data-page-node-id="FaqESrV92ZMbFeW7sVOYkf" data-animated-content><div class="animated-content" style="visibility:visible">
+          <h2 class="section__title" data-page-node-id="FGADRSCDVe9pCWIM72LBcX" data-i18n="work.archive">Work Archive</h2>
+        </div>
       </div>
-      <div class="work__intro">
-        <p data-i18n="work.intro">Street observations, moving images, and experiments in digital media.</p>
-        <span class="work__count" id="workCount" role="status" aria-live="polite" aria-atomic="true"></span>
+      <div data-animated-content><div class="animated-content" style="visibility:visible">
+          <div class="work__intro">
+            <p data-i18n="work.intro">Street observations, moving images, and experiments in digital media.</p>
+            <span class="work__count" id="workCount" role="status" aria-live="polite" aria-atomic="true"></span>
+          </div>
+          <div class="filters" id="workFilters" role="group" aria-label="Portfolio categories" data-page-node-id="6dz11ActDvzYSsGIiS827h">
+          </div>
+          <div class="grid" id="workGrid" data-page-node-id="5sXR0TZmikaA0hRZyZds07"></div>
+        </div>
       </div>
-      <div class="filters reveal" id="workFilters" role="group" aria-label="Portfolio categories" data-page-node-id="6dz11ActDvzYSsGIiS827h">
-      </div>
-      <div class="grid" id="workGrid" data-page-node-id="5sXR0TZmikaA0hRZyZds07"></div>
       <noscript><p class="section__sub">Enable JavaScript to browse and filter the collection, or <a href="mailto:chenjuncheng80@gmail.com">contact me to see my work</a>.</p></noscript>
     </section>
 
     <!-- ===== Contact ===== -->
     <section class="section section--dark contact" id="contact" data-page-node-id="3cYqhLKxXHOdvtgSLK5KvJ">
-      <div class="section__head section__head--light" data-page-node-id="bPK3VwXCEe0PyCr8XGPI1R">
-        <h2 class="section__title reveal" data-page-node-id="FYioJz10C8cs8jmD8cKssc">Get in touch</h2>
+      <div class="section__head section__head--light" data-page-node-id="bPK3VwXCEe0PyCr8XGPI1R" data-animated-content><div class="animated-content" style="visibility:visible">
+          <h2 class="section__title" data-page-node-id="FYioJz10C8cs8jmD8cKssc">Get in touch</h2>
+        </div>
       </div>
       <div class="contact__inner" data-page-node-id="fG5S3WKcjaavjfIEhH2wP7">
-        <div class="contact__lead reveal" data-page-node-id="ebVbZCasXfIU53EuHh8LUC">
-          <p class="contact__big" data-page-node-id="C8W8hPvfvjlNqVHW611C5b">Have a project, a shoot, or a role in mind?</p>
-          <p class="contact__sub" data-i18n="contact.intro" data-page-node-id="mTRwHgKUq4rsKc4c7hnLqD">For photography, video, or digital media projects, send me a message and let's talk.</p>
-          <a class="btn btn--light contact__cta" href="mailto:chenjuncheng80@gmail.com"><span data-i18n="contact.cta">Start a conversation</span><span aria-hidden="true">↗</span></a>
-          <a class="portfolio-link" href="assets/Chan-Chun-Shing-Resume.pdf" download><span>Download Resume</span><span aria-hidden="true">↓</span></a>
+        <div class="contact__lead" data-page-node-id="ebVbZCasXfIU53EuHh8LUC" data-animated-content><div class="animated-content" style="visibility:visible">
+            <p class="contact__big" data-page-node-id="C8W8hPvfvjlNqVHW611C5b">Have a project, a shoot, or a role in mind?</p>
+            <p class="contact__sub" data-i18n="contact.intro" data-page-node-id="mTRwHgKUq4rsKc4c7hnLqD">For photography, video, or digital media projects, send me a message and let's talk.</p>
+            <a class="btn btn--light contact__cta" href="mailto:chenjuncheng80@gmail.com"><span data-i18n="contact.cta">Start a conversation</span><span aria-hidden="true">↗</span></a>
+            <a class="portfolio-link" href="assets/Chan-Chun-Shing-Resume.pdf" download><span>Download Resume</span><span aria-hidden="true">↓</span></a>
+          </div>
         </div>
-        <div class="contact__details reveal" data-page-node-id="EGXb05lWlrAhTrATGjNkft">
-          <a class="contact__row" href="mailto:chenjuncheng80@gmail.com" data-page-node-id="yr5ue363veSyLscQtLDBvv">
-            <span class="k" data-page-node-id="d5tcR2gHP9KdWIF0An1c63">Email</span>
-            <span class="v" data-page-node-id="YuvJD57dWtVBsRQHqaB9vs">chenjuncheng80@gmail.com</span>
-          </a>
-          <a class="contact__row" href="tel:+85294316413" data-page-node-id="Y080eVEY13X2Tmk5RNkUhR">
-            <span class="k" data-page-node-id="HhwkcpC04L4QPoJVhdcLbK">Phone</span>
-            <span class="v" data-page-node-id="ADgCWFnsvF3Bn7HBbl8QOQ">(852) 9431 6413</span>
-          </a>
-          <div class="contact__row" data-page-node-id="p5r3eBB3kAbvIeTHEnnMsk">
-            <span class="k" data-page-node-id="Bj7nbrPxIBJcYAMx0wzN1v">Location</span>
-            <span class="v" data-page-node-id="elscbP3H8KPq0QLq8emv7s">Sha Tin, New Territories, Hong Kong</span>
+        <div data-animated-content><div class="animated-content" style="visibility:visible">
+            <div class="contact__details" data-page-node-id="EGXb05lWlrAhTrATGjNkft">
+              <a class="contact__row" href="mailto:chenjuncheng80@gmail.com" data-page-node-id="yr5ue363veSyLscQtLDBvv">
+                <span class="k" data-page-node-id="d5tcR2gHP9KdWIF0An1c63">Email</span>
+                <span class="v" data-page-node-id="YuvJD57dWtVBsRQHqaB9vs">chenjuncheng80@gmail.com</span>
+              </a>
+              <a class="contact__row" href="tel:+85294316413" data-page-node-id="Y080eVEY13X2Tmk5RNkUhR">
+                <span class="k" data-page-node-id="HhwkcpC04L4QPoJVhdcLbK">Phone</span>
+                <span class="v" data-page-node-id="ADgCWFnsvF3Bn7HBbl8QOQ">(852) 9431 6413</span>
+              </a>
+              <div class="contact__row" data-page-node-id="p5r3eBB3kAbvIeTHEnnMsk">
+                <span class="k" data-page-node-id="Bj7nbrPxIBJcYAMx0wzN1v">Location</span>
+                <span class="v" data-page-node-id="elscbP3H8KPq0QLq8emv7s">Sha Tin, New Territories, Hong Kong</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer" data-page-node-id="9vmjdl8sXRq5oBDeqw8wPS">
-    <p data-page-node-id="8e2pom9pEnhDg5GraLaQfE">© <span id="year" data-page-node-id="YTxmOaZE3RsdlK8koz0CJB"></span> <span data-i18n="footer.rights">Chan Chun Shing (陳俊丞). All rights reserved.</span></p>
-    <p class="footer__mono" data-page-node-id="o5YrlhOdGZKcLGwgVNVWNk">Designed in black &amp; white — like the city I photograph.</p>
-    <p class="footer__mono"><a href="admin.html" data-page-node-id="footer-admin">Manage works</a></p>
-  </footer>
+  <div data-animated-content><div class="animated-content" style="visibility:visible">
+      <footer class="footer" data-page-node-id="9vmjdl8sXRq5oBDeqw8wPS">
+        <p data-page-node-id="8e2pom9pEnhDg5GraLaQfE">© <span id="year" data-page-node-id="YTxmOaZE3RsdlK8koz0CJB"></span> <span data-i18n="footer.rights">Chan Chun Shing (陳俊丞). All rights reserved.</span></p>
+        <p class="footer__mono" data-page-node-id="o5YrlhOdGZKcLGwgVNVWNk">Designed in black &amp; white — like the city I photograph.</p>
+        <p class="footer__mono"><a href="admin.html" data-page-node-id="footer-admin">Manage works</a></p>
+      </footer>
+    </div>
+  </div>
 
   <dialog class="work-viewer" id="workViewer" aria-labelledby="viewerTitle">
     <div class="work-viewer__head">
@@ -513,5 +562,6 @@
   <script src="data/works.js"></script>
   <script src="js/works.js"></script>
   <script src="js/main.js"></script>
+  <script defer src="js/homepage-animation.bundle.js"></script>
 </body>
 </html>

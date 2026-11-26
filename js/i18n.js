@@ -209,7 +209,7 @@
   /* ---------- aria-labels / other attributes ---------- */
   var ATTRS = [
     { sel: ".lang-switch", attr: "aria-label", en: "Language", zh: "語言" },
-    { sel: ".nav__brand", attr: "aria-label", en: "Home", zh: "首頁" },
+    { sel: ".nav__brand", attr: "aria-label", en: "Back to top", zh: "返回頁首" },
     { sel: "#navLinks", attr: "aria-label", en: "Primary", zh: "主選單" },
     { sel: ".nav__toggle", attr: "aria-label", en: "Toggle menu", zh: "切換選單" },
     { sel: ".filters", attr: "aria-label", en: "Portfolio categories", zh: "作品分類" },
@@ -252,6 +252,8 @@
       var node = kids[i];
       if (SKIP_TAGS[node.tagName]) continue;
       if (node.classList && node.classList.contains("lang-switch")) continue;
+
+      if (node.matches("[data-animated-content], .animated-content")) { walk(node, lang); continue; }
 
       var attrKey = node.getAttribute("data-i18n");
       var zh = null;
@@ -320,6 +322,7 @@
      so it needs a way to translate (and to drop records for) fresh markup. */
   window.CCSI18n = {
     get: function () { return current; },
+    set: function (lang) { if ((lang === "en" || lang === "zh") && lang !== current) setLang(lang); },
     apply: function (root) { walk(root || document.body, current); },
     forget: function (root) {
       if (!root) return;

@@ -8,3 +8,5 @@
 
 # Local design exploration and browser diagnostics.
 .taste-skill/
+
+node_modules/

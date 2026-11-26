@@ -28,7 +28,6 @@
   var FILTERS_ID = "workFilters";
 
   var state = { data: null, filter: "all" };
-  var revealIO = null;
   var videoIO = null;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var viewer = document.getElementById("workViewer");
@@ -190,20 +189,6 @@
     return id;
   }
 
-  function makeObserver() {
-    if (reduceMotion || !("IntersectionObserver" in window)) return null;
-    if (!revealIO) {
-      revealIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          revealIO.unobserve(entry.target);
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-    }
-    return revealIO;
-  }
-
   function watchVideos(video) {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     if (!videoIO) {
@@ -237,12 +222,12 @@
       b.setAttribute("data-filter", c.id);
       b.setAttribute("aria-pressed", String(c.id === state.filter));
       b.textContent = c.label;
-      b.addEventListener("click", function () { applyFilter(c.id); });
+      b.addEventListener("click", function () { applyFilter(c.id, true); });
       box.appendChild(b);
     });
   }
 
-  function applyFilter(id) {
+  function applyFilter(id, animate) {
     state.filter = id;
     var box = document.getElementById(FILTERS_ID);
     Array.prototype.forEach.call(box.querySelectorAll(".filter"), function (b) {
@@ -258,8 +243,7 @@
       var show = id === "all" || cats.indexOf(id) !== -1;
       if (show) {
         card.classList.remove("is-hidden");
-        card.classList.add("is-visible");
-        if (reduceMotion) return;
+        if (!animate || reduceMotion) return;
         card.classList.remove("animate-in");
         void card.offsetWidth;
         var delay = Math.min(visibleIndex * 45, 225);
@@ -288,14 +272,13 @@
 
     // Drop the stale translation records before rebuilding.
     if (window.CCSI18n && window.CCSI18n.forget) window.CCSI18n.forget(grid);
-    if (revealIO) revealIO.disconnect();
     if (videoIO) videoIO.disconnect();
     pausePreviews();
     grid.innerHTML = "";
 
     (state.data.works || []).forEach(function (w, i) {
       var a = document.createElement("a");
-      a.className = "card reveal";
+      a.className = "card";
       a.setAttribute("data-work-index", String(i));
       a.setAttribute("data-category", w.category || "");
       a.href = w.link || "#contact";
@@ -362,15 +345,9 @@
       overlay.appendChild(year);
       a.appendChild(overlay);
 
-      a.style.setProperty("--i", String(i));
       grid.appendChild(a);
     });
 
-    var io = makeObserver();
-    Array.prototype.forEach.call(grid.children, function (card) {
-      if (io) io.observe(card);
-      else card.classList.add("is-visible");
-    });
   }
 
   function renderAll() {

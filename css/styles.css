@@ -26,6 +26,7 @@
   --pad: clamp(1.25rem, 4vw, 3rem);
   --gutter: max(var(--pad), calc((100% - var(--maxw)) / 2));
   --nav-height: 72px;
+  --nav-control-height: 2.375rem;
   --section-space: clamp(4.5rem, 7.5vw, 7rem);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -75,14 +76,6 @@ main:focus { outline: none; }
 }
 .skip-link:focus { transform: none; }
 
-/* ---------- Reveal on scroll ---------- */
-.reveal {
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
-  transition-delay: calc(var(--i, 0) * 90ms);
-}
-html.reveal-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(28px); }
-.reveal.is-visible { opacity: 1; transform: none; }
-
 /* ---------- Navigation ---------- */
 .nav {
   position: fixed;
@@ -108,9 +101,9 @@ html.reveal-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(2
   background: rgba(250, 249, 246, 0.9);
   box-shadow: 0 1px 0 var(--line);
 }
-.nav__brand { display: flex; align-items: center; gap: 0.7rem; }
+.nav__brand { display: flex; justify-self: start; align-items: center; gap: 0.7rem; }
 .nav__monogram {
-  width: 34px; height: 34px;
+  width: 34px; height: 34px; flex: none;
   display: grid; place-items: center;
   background: #f1efe9; color: var(--ink);
   font-family: var(--font-display);
@@ -145,6 +138,14 @@ html.reveal-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(2
   color: var(--ink); background: #f1efe9;
   padding: 0.5rem 1.1rem; border-radius: 13px;
   transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.2s var(--ease);
+}
+@media (min-width: 901px) {
+  .nav__link--cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--nav-control-height);
+    padding-block: 0;
+  }
 }
 .nav__link--cta:hover { background: #ffffff; color: var(--ink); }
 .nav__link--cta:active { transform: scale(0.96); }
@@ -1180,7 +1181,6 @@ html.target-cursor-on * { cursor: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
   .hero__marquee-track { animation: none; }
   .bar__fill { transform: scaleX(1); transition: none; }
   .skills .bar__fill { transform: scaleX(1); }

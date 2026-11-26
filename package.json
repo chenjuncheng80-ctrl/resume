@@ -1,0 +1,15 @@
+{
+  "name": "jax-portfolio",
+  "private": true,
+  "scripts": {
+    "build:animated-content": "esbuild js/components/homepage-animation.jsx --bundle --jsx=automatic --minify --legal-comments=eof --outfile=js/homepage-animation.bundle.js"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
